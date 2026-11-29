@@ -1,0 +1,25 @@
+name: Proposer une amélioration
+description: Suggérer une fonctionnalité ou une évolution
+title: "[Amélioration] : "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **CONFIDENTIALITÉ :** Utilisez uniquement des exemples fictifs (`Utilisateur_A`, `06 00 00 00 01`, `test1@exemple.invalid`), jamais de données personnelles réelles.
+
+  - type: textarea
+    id: need
+    attributes:
+      label: Besoin et comportement attendu
+      description: Décrivez concrètement la fonctionnalité souhaitée et son cas d'usage.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: offline_check
+    attributes:
+      label: Rappel d'architecture
+      options:
+        - label: Je comprends que le logiciel fonctionne 100 % hors-ligne (sans appel réseau ni cloud).
+          required: true
