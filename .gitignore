@@ -1,0 +1,13 @@
+# Environnements virtuels & caches Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.coverage
+
+# Outils locaux & système
+.watch_clipboard/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
