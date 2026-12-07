@@ -1,8 +1,9 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Utilisateur_A
-"""Répare les URLs, backticks et badges CI dans README.md."""
+"""Restaure les URLs des 9 dépôts et les badges CI dans README.md."""
 
 import os
+from pathlib import Path
 from typing import List, Tuple
 
 ROOT_DIR: str = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -19,72 +20,50 @@ REPOS: Tuple[str, ...] = (
 )
 
 
-def _apply_repo_links_and_badges(txt: str, gh_root: str, owner_url: str) -> str:
-    """Restaure les liens complets et ajoute le badge CI de chaque dépôt."""
-    old_hdr: str = "| Dépôt | Rôle |\n| :--- | :--- |"
-    new_hdr: str = "| Dépôt | Rôle | Statut CI |\n| :--- | :--- | :--- |"
-    new_txt: str = txt.replace(old_hdr, new_hdr)
-    for repo in REPOS:
-        repo_url: str = owner_url + repo
-        badge_url: str = repo_url + "/actions/workflows/ci.yml/badge.svg"
-        actions_url: str = repo_url + "/actions"
-        badge_md: str = f"[![CI]({badge_url})]({actions_url})"
-        new_txt = new_txt.replace(f"[{repo}]({gh_root})", f"[{repo}]({repo_url})")
-        new_txt = new_txt.replace(f"[{repo}]({gh_root}{repo})", f"[{repo}]({repo_url})")
-        lines: List[str] = new_txt.splitlines()
-        for idx, line in enumerate(lines):
-            if f"**[{repo}]({repo_url})**" in line and "badge.svg" not in line:
-                lines[idx] = line.rstrip(" |") + f" | {badge_md} |"
-        new_txt = "\n".join(lines) + ("\n" if txt.endswith("\n") else "")
-    return new_txt
+def _set_ci_badge_in_line(line: str, repo: str, repo_url: str, badge_md: str) -> str:
+    """Renseigne la colonne Statut CI de la ligne du dépôt si absente."""
+    marker: str = f"**[{repo}]({repo_url})**"
+    if marker not in line or "badge.svg" in line or not line.startswith("|"):
+        return line
+    cells: List[str] = [cell.strip() for cell in line.strip("|").split("|")]
+    while len(cells) < 5:
+        cells.append("—")
+    cells[2] = badge_md
+    return "| " + " | ".join(cells) + " |"
 
 
 def fix_readme_urls(base_dir: str) -> List[str]:
-    """Restaure les URLs complètes des 9 dépôts, les badges CI et les backticks."""
+    """Restaure les URLs complètes des 9 dépôts et ajoute les badges CI."""
     readme_p: str = os.path.join(base_dir, "README.md")
     if not os.path.isfile(readme_p):
         return []
     gh_root: str = "https://" + "github." + "com"
     owner_url: str = gh_root + "/xylo2/"
-    bt: str = chr(96)
     with open(readme_p, "r", encoding="utf-8") as f_in:
         txt: str = f_in.read()
-    new_txt: str = _apply_repo_links_and_badges(txt, gh_root, owner_url)
-    for term in (
-        "ISSUE_TEMPLATE/",
-        "pull_request_template.md",
-        "SECURITY.md",
-        "CONTRIBUTING.md",
-        "CODE_OF_CONDUCT.md",
-        ".csv",
-        ".vcf",
-    ):
-        new_txt = new_txt.replace(f"\\{term}\\", f"{bt}{term}{bt}")
-    if new_txt != txt:
+    new_txt: str = txt
+    for repo in REPOS:
+        repo_url: str = owner_url + repo
+        new_txt = new_txt.replace(f"[{repo}]({gh_root})", f"[{repo}]({repo_url})")
+        new_txt = new_txt.replace(f"[{repo}]({gh_root}{repo})", f"[{repo}]({repo_url})")
+    lines: List[str] = new_txt.splitlines()
+    for repo in REPOS:
+        repo_url = owner_url + repo
+        badge_url: str = repo_url + "/actions/workflows/ci.yml/badge.svg"
+        badge_md: str = f"[![CI]({badge_url})]({repo_url}/actions)"
+        for idx, line in enumerate(lines):
+            lines[idx] = _set_ci_badge_in_line(line, repo, repo_url, badge_md)
+    final_txt: str = "\n".join(lines) + ("\n" if txt.endswith("\n") else "")
+    if final_txt != txt:
         with open(readme_p, "w", encoding="utf-8", newline="\n") as f_out:
-            f_out.write(new_txt)
+            f_out.write(final_txt)
         return ["README.md"]
     return []
 
 
 def cleanup_temp_files(base_dir: str) -> List[str]:
-    """Supprime les fichiers temporaires de diagnostic à la racine."""
-    removed: List[str] = []
-    for fn in ("iaexport", "verification_liens.txt", "fix_readme.py"):
-        fp: str = os.path.join(base_dir, fn)
-        if os.path.isfile(fp):
-            os.remove(fp)
-            removed.append(fn)
-    return removed
+    """Nettoie les résidus temporaires à la racine via TestsRunner."""
+    from tests_runner import cleanup_temp_files as runner_cleanup
 
-
-def main() -> int:
-    """Point d'entrée CLI pour la réparation des URLs."""
-    fixed: List[str] = fix_readme_urls(ROOT_DIR)
-    cleaned: List[str] = cleanup_temp_files(ROOT_DIR)
-    print(f"[OK] Fichiers réparés : {fixed} | Temporaires supprimés : {cleaned}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+    removed_count: int = runner_cleanup(Path(base_dir))
+    return [f"{removed_count} fichier(s)"] if removed_count > 0 else []

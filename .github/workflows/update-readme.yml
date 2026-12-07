@@ -1,0 +1,39 @@
+name: Mise à jour des métriques README
+
+on:
+  schedule:
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Configuration Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Mettre à jour commits et couvertures dans README.md
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/update_readme_metrics.py
+
+      - name: Valider la documentation
+        run: python tools/run_tests_clip.py
+
+      - name: Commit et push si modifié
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "action@github.com"
+          git add README.md
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(readme): mise à jour automatique des commits et couvertures"
+            git push
+          fi

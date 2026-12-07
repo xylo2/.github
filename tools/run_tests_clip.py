@@ -1,10 +1,11 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Utilisateur_A
-"""Répare les URLs de documentation et valide les modèles communautaires."""
+"""Répare les URLs, valide les modèles communautaires et exécute les tests."""
 
 import argparse
 import os
 import sys
+import unittest
 from typing import List, Optional
 
 ROOT_DIR: str = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -33,10 +34,20 @@ def _has_invalid_readme_content(readme_txt: str) -> bool:
         if f"({gh_root}{repo})" in readme_txt or f"**[{repo}](" not in readme_txt:
             return True
     return False
+def _run_unit_tests() -> bool:
+    """Exécute la suite unittest dans tests/ si présente."""
+    tests_dir: str = os.path.join(ROOT_DIR, "tests")
+    if not os.path.isdir(tests_dir):
+        return True
+    loader = unittest.TestLoader()
+    suite = loader.discover(start_dir=tests_dir, top_level_dir=ROOT_DIR)
+    runner = unittest.TextTestRunner(verbosity=2)
+    result = runner.run(suite)
+    return result.wasSuccessful()
 
 
 def main(argv: Optional[List[str]] = None) -> int:
-    """Vérifie la présence et le contenu des fichiers communautaires."""
+    """Vérifie la documentation, les modèles communautaires et les tests unitaires."""
     parser = argparse.ArgumentParser()
     parser.add_argument("--report-file", default="")
     parser.add_argument("--coverage-file", default="")
@@ -66,10 +77,13 @@ def main(argv: Optional[List[str]] = None) -> int:
         print("[ERREUR] README.md contient des URLs invalides ou dépôts manquants.", flush=True)
         return 1
 
-    print("[OK] Documentation et modèles communautaires valides.", flush=True)
+    if not _run_unit_tests():
+        return 1
+
+    print("[OK] Documentation, modèles et tests unitaires valides.", flush=True)
     if args.report_file:
         with open(args.report_file, "w", encoding="utf-8") as f_rep:
-            f_rep.write("Ran 1 validation in 0.01s | OK\n")
+            f_rep.write("Ran validation and unit tests | OK\n")
     return 0
 
 
