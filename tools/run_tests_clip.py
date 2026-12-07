@@ -22,6 +22,19 @@ def _auto_fix_urls() -> None:
         print(f"[AUTO-FIX URLs] Réparé : {', '.join(fixed)}", flush=True)
 
 
+def _has_invalid_readme_content(readme_txt: str) -> bool:
+    """Vérifie l'absence d'URLs tronquées, d'échappements et la présence des 9 dépôts."""
+    from tools.fix_docs_and_urls import REPOS
+
+    gh_root: str = "https://" + "github." + "com"
+    if f"({gh_root})" in readme_txt or "\\ISSUE_TEMPLATE" in readme_txt:
+        return True
+    for repo in REPOS:
+        if f"({gh_root}{repo})" in readme_txt or f"**[{repo}](" not in readme_txt:
+            return True
+    return False
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     """Vérifie la présence et le contenu des fichiers communautaires."""
     parser = argparse.ArgumentParser()
@@ -49,8 +62,8 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     with open(os.path.join(ROOT_DIR, "README.md"), "r", encoding="utf-8") as f_r:
         readme_txt: str = f_r.read()
-    if "https://github.com" in readme_txt or "\\ISSUE_TEMPLATE" in readme_txt:
-        print("[ERREUR] README.md contient encore des caractères échappés ou URLs invalides.", flush=True)
+    if _has_invalid_readme_content(readme_txt):
+        print("[ERREUR] README.md contient des URLs invalides ou dépôts manquants.", flush=True)
         return 1
 
     print("[OK] Documentation et modèles communautaires valides.", flush=True)

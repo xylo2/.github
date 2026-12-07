@@ -3,7 +3,8 @@
 ## Engagement 100 % local et hors-ligne
 
 Tous les projets de l'écosystème (`AnonVault`, `TextAnonymizer`, `ContactsNormalizer`,
-`AudioTranscriber`) fonctionnent **exclusivement en local et hors-ligne** :
+`AudioTranscriber`, `DocumentExtractor`, `DesktopAppKit`, `ProjectExporter`, `TestsRunner`,
+`AIChromeExtension`) fonctionnent **exclusivement en local et hors-ligne** :
 * Aucune donnée documentaire, audio ou nominative n'est transmise sur le réseau.
 * Aucune télémétrie ni dépendance cloud n'est utilisée.
 
