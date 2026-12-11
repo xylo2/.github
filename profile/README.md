@@ -51,4 +51,3 @@ Pour qu'un assistant rapide mais étourdi ne détruise pas l'architecture d'un p
 Tous les dépôts sont ouverts sous licence **GNU GPL v3**. N'hésitez pas à explorer le code, ouvrir une *Issue* ou partager votre propre retour d'expérience !
 
 ---
-*This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes.*
