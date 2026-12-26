@@ -15,6 +15,8 @@ jobs:
     steps:
       - name: Checkout du dépôt
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.README_UPDATE_TOKEN }}
 
       - name: Configuration Python
         uses: actions/setup-python@v5
@@ -29,7 +31,7 @@ jobs:
 
       - name: Mettre à jour commits et couvertures dans README.md
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.METRICS_READ_TOKEN }}
         run: python -m tools.update_readme_metrics
 
       - name: Valider la documentation
@@ -37,15 +39,16 @@ jobs:
 
       - name: Créer et auto-merger la PR si modifié
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.README_UPDATE_TOKEN }}
         run: |
           if git diff --quiet README.md; then
             echo "Aucune modification sur README.md."
             exit 0
           fi
           BRANCH="chore/update-readme-metrics"
-          git config user.name "github-actions[bot]"
-          git config user.email "action@github.com"
+          NOREPLY_DOMAIN="users.noreply.github"
+          git config user.name "xylo2"
+          git config user.email "69041118+xylo2@${NOREPLY_DOMAIN}.com"
           git checkout -B "$BRANCH"
           git add README.md
           git commit -m "chore(readme): mise à jour automatique des commits et couvertures"

@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    name: tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - name: Checkout du dépôt
+        uses: actions/checkout@v4
+
+      - name: Configuration Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer TestsRunner
+        env:
+          GIT_HOST: github.com
+          PKG_REPO: xylo2/TestsRunner.git
+        run: pip install "git+https://${GIT_HOST}/${PKG_REPO}"
+
+      - name: Exécuter la validation et les tests
+        run: python tools/run_tests_clip.py
