@@ -2,11 +2,12 @@ name: Mise à jour des métriques README
 
 on:
   schedule:
-    - cron: "0 */6 * * *"
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   update-readme:
@@ -34,13 +35,27 @@ jobs:
       - name: Valider la documentation
         run: python tools/run_tests_clip.py
 
-      - name: Commit et push si modifié
+      - name: Créer et auto-merger la PR si modifié
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          if git diff --quiet README.md; then
+            echo "Aucune modification sur README.md."
+            exit 0
+          fi
+          BRANCH="chore/update-readme-metrics"
           git config user.name "github-actions[bot]"
           git config user.email "action@github.com"
+          git checkout -B "$BRANCH"
           git add README.md
-          if ! git diff --cached --quiet; then
-            git commit -m "chore(readme): mise à jour automatique des commits et couvertures"
-            git pull --rebase origin main
-            git push
+          git commit -m "chore(readme): mise à jour automatique des commits et couvertures"
+          git push --force-with-lease origin "$BRANCH"
+          PR_URL=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url')
+          if [ -z "$PR_URL" ]; then
+            PR_URL=$(gh pr create \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(readme): mise à jour quotidienne des métriques" \
+              --body "Mise à jour automatique des derniers commits et taux de couverture.")
           fi
+          gh pr merge "$PR_URL" --auto --squash --delete-branch
