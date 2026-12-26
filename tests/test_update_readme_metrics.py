@@ -13,7 +13,8 @@ import urllib.error
 import zipfile
 from unittest.mock import patch
 
-from tools.fix_docs_and_urls import fix_readme_urls
+from tools import run_tests_clip
+from tools.fix_docs_and_urls import cleanup_temp_files, fix_readme_urls
 from tools.update_readme_metrics import (
     _fetch_coverage,
     _format_commit_entry,
@@ -122,6 +123,31 @@ class TestUpdateReadmeMetrics(unittest.TestCase):
             self.assertIn("badge.svg", final_txt)
             self.assertIn("`2026-12-07` — [fix]", final_txt)
             self.assertIn("`95.0%`", final_txt)
+
+    def test_cleanup_temp_files_raises_clear_error_when_tests_runner_missing(self) -> None:
+        """Lève une RuntimeError avec instructions d'installation si TestsRunner manque."""
+        with (
+            tempfile.TemporaryDirectory() as tmp_dir,
+            patch.dict(sys.modules, {"tests_runner": None}),
+        ):
+            with self.assertRaises(RuntimeError) as ctx:
+                cleanup_temp_files(tmp_dir)
+            msg: str = str(ctx.exception)
+            self.assertIn("tests_runner", msg)
+            self.assertIn("pip install", msg)
+
+    def test_run_tests_clip_returns_1_with_message_when_tests_runner_missing(self) -> None:
+        """Retourne le code 1 et affiche le guide d'installation sans traceback brut."""
+        buf = io.StringIO()
+        with (
+            patch.dict(sys.modules, {"tests_runner": None}),
+            patch("sys.stdout", buf),
+        ):
+            rc: int = run_tests_clip.main([])
+        self.assertEqual(rc, 1)
+        out: str = buf.getvalue()
+        self.assertIn("[ERREUR]", out)
+        self.assertIn("pip install", out)
 
     def test_cli_direct_invocation_without_preimport(self) -> None:
         """Exécute réellement python tools/update_readme_metrics.py sans pré-import."""

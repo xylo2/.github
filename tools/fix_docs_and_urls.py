@@ -63,7 +63,16 @@ def fix_readme_urls(base_dir: str) -> List[str]:
 
 def cleanup_temp_files(base_dir: str) -> List[str]:
     """Nettoie les résidus temporaires à la racine via TestsRunner."""
-    from tests_runner import cleanup_temp_files as runner_cleanup
+    try:
+        from tests_runner import cleanup_temp_files as runner_cleanup
+    except ImportError as exc:
+        repo_git: str = "git+https://" + "github." + "com/xylo2/TestsRunner.git"
+        raise RuntimeError(
+            "Le paquet requis 'tests_runner' (TestsRunner) n'est pas installé.\n"
+            "Installez-le avec :\n"
+            "  pip install -e c:\\git\\TestsRunner\n"
+            f"  ou : pip install {repo_git}"
+        ) from exc
 
     removed_count: int = runner_cleanup(Path(base_dir))
     return [f"{removed_count} fichier(s)"] if removed_count > 0 else []

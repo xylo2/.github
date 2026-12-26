@@ -34,6 +34,8 @@ def _has_invalid_readme_content(readme_txt: str) -> bool:
         if f"({gh_root}{repo})" in readme_txt or f"**[{repo}](" not in readme_txt:
             return True
     return False
+
+
 def _run_unit_tests() -> bool:
     """Exécute la suite unittest dans tests/ si présente."""
     tests_dir: str = os.path.join(ROOT_DIR, "tests")
@@ -53,7 +55,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--coverage-file", default="")
     args, _ = parser.parse_known_args(argv)
 
-    _auto_fix_urls()
+    try:
+        _auto_fix_urls()
+    except RuntimeError as exc:
+        print(f"[ERREUR] {exc}", flush=True)
+        return 1
+
     required: List[str] = [
         "README.md",
         "SECURITY.md",
