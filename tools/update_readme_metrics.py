@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Copyright (C) 2026 Utilisateur_A
-"""Met à jour les colonnes Dernier commit et Couverture de README.md via l'API GitHub."""
+"""Met à jour les colonnes Dernier commit et Intégration continue de README.md."""
 
 import argparse
 import io
@@ -29,7 +29,7 @@ def _gh_root() -> str:
     return "https://" + "github." + "com"
 
 class _NoAuthRedirectHandler(urllib.request.HTTPRedirectHandler):
-    """Supprime l'en-tête Authorization lors d'une redirection vers un hôte externe."""
+    """Supprime l'en-tête Authorization lors d'une redirection externe."""
 
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
@@ -50,7 +50,6 @@ def _github_get(url: str, token: str) -> bytes:
     opener = urllib.request.build_opener(_NoAuthRedirectHandler)
     with opener.open(req, timeout=20) as resp:
         return resp.read()
-
 def _format_commit_entry(top: Dict[str, Any], repo: str) -> str:
     """Formate la cellule Markdown du dernier commit à partir de la réponse API."""
     sha: str = str(top.get("sha", ""))[:7]
@@ -108,9 +107,19 @@ def _fetch_coverage(repo: str, token: str) -> str:
     except (urllib.error.URLError, zipfile.BadZipFile, KeyError, ValueError) as exc:
         print(f"[WARN] {repo} coverage : {exc}", flush=True)
     return "—"
+def _format_ci_cell(existing_cell: str, cov_md: str) -> str:
+    """Compose la 3e cellule (Couverture + badge CI existant éventuel)."""
+    badge: str = ""
+    if "<br>" in existing_cell:
+        badge = existing_cell.split("<br>", 1)[1].strip()
+    elif "badge.svg" in existing_cell:
+        badge = existing_cell.strip()
+    if badge:
+        return f"Couverture {cov_md}<br>{badge}"
+    return f"Couverture {cov_md}"
 
 def update_readme(base_dir: str, token: str) -> bool:
-    """Met à jour les colonnes Dernier commit et Couverture dans README.md."""
+    """Met à jour les colonnes Dernier commit et Intégration continue dans README.md."""
     readme_path: str = os.path.join(base_dir, "README.md")
     if not os.path.isfile(readme_path):
         return False
@@ -126,13 +135,11 @@ def update_readme(base_dir: str, token: str) -> bool:
             marker: str = f"**[{repo}]({_gh_root()}/{OWNER}/{repo})**"
             if marker in line and line.startswith("|"):
                 parts: List[str] = [p.strip() for p in line.strip("|").split("|")]
-                while len(parts) < 5:
-                    parts.append("—")
+                while len(parts) < 3:
+                    parts.append("Couverture —")
                 commit_md, cov_md = metrics[repo]
-                lines[idx] = (
-                    f"| {parts[0]} | {parts[1]} | {parts[2]} "
-                    f"| {commit_md} | {cov_md} |"
-                )
+                ci_md: str = _format_ci_cell(parts[2], cov_md)
+                lines[idx] = f"| {parts[0]} | {commit_md} | {ci_md} |"
                 break
     new_txt: str = "\n".join(lines) + ("\n" if old_txt.endswith("\n") else "")
     if new_txt != old_txt:

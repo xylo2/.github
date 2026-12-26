@@ -20,14 +20,15 @@ REPOS: Tuple[str, ...] = (
 )
 
 def _set_ci_badge_in_line(line: str, repo: str, repo_url: str, badge_md: str) -> str:
-    """Renseigne la colonne Statut CI de la ligne du dépôt si absente."""
+    """Renseigne le badge CI en 3e colonne sans écraser la couverture."""
     marker: str = f"**[{repo}]({repo_url})**"
     if marker not in line or "badge.svg" in line or not line.startswith("|"):
         return line
     cells: List[str] = [cell.strip() for cell in line.strip("|").split("|")]
-    while len(cells) < 5:
-        cells.append("—")
-    cells[2] = badge_md
+    while len(cells) < 3:
+        cells.append("Couverture —")
+    cov_part: str = cells[2].split("<br>")[0].strip() or "Couverture —"
+    cells[2] = f"{cov_part}<br>{badge_md}"
     return "| " + " | ".join(cells) + " |"
 
 def fix_readme_urls(base_dir: str) -> List[str]:
