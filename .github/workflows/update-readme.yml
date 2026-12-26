@@ -52,7 +52,7 @@ jobs:
           git checkout -B "$BRANCH"
           git add README.md
           git commit -m "chore(readme): mise à jour automatique des commits et couvertures"
-          git push --force-with-lease origin "$BRANCH"
+          git push --force origin "$BRANCH"
           PR_URL=$(gh pr list --head "$BRANCH" --state open --json url --jq '.[0].url')
           if [ -z "$PR_URL" ]; then
             PR_URL=$(gh pr create \
