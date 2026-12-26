@@ -2,15 +2,21 @@
 # Copyright (C) 2026 Utilisateur_A
 """Met à jour les colonnes Dernier commit et Couverture de README.md via l'API GitHub."""
 
+import argparse
 import io
 import json
 import os
+import sys
 import urllib.error
 import urllib.request
 import zipfile
-from typing import Any, Dict, List, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
-from tools.fix_docs_and_urls import REPOS, ROOT_DIR
+ROOT_DIR: str = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT_DIR not in sys.path:
+    sys.path.insert(0, ROOT_DIR)
+
+from tools.fix_docs_and_urls import REPOS  # noqa: E402
 
 OWNER: str = "xylo2"
 
@@ -52,6 +58,8 @@ def _format_commit_entry(top: Dict[str, Any], repo: str) -> str:
         safe_msg = safe_msg[:52].rstrip() + "..."
     commit_url: str = f"{_gh_root()}/{OWNER}/{repo}/commit/{sha}"
     return f"`{raw_date}` — [{safe_msg}]({commit_url})"
+
+
 def _fetch_last_commit(repo: str, token: str) -> str:
     """Récupère la cellule Markdown du dernier commit d'un dépôt."""
     url: str = f"{_api_root()}/repos/{OWNER}/{repo}/commits?per_page=1"
@@ -77,7 +85,10 @@ def _read_coverage_from_zip(zip_bytes: bytes) -> str:
 
 def _fetch_coverage(repo: str, token: str) -> str:
     """Télécharge le dernier artefact coverage-pct non expiré d'un dépôt."""
-    url: str = f"{_api_root()}/repos/{OWNER}/{repo}/actions/artifacts?name=coverage-pct&per_page=5"
+    url: str = (
+        f"{_api_root()}/repos/{OWNER}/{repo}/actions/artifacts"
+        "?name=coverage-pct&per_page=5"
+    )
     try:
         data: Dict[str, Any] = json.loads(_github_get(url, token).decode("utf-8"))
         for art in data.get("artifacts", []):
@@ -113,7 +124,10 @@ def update_readme(base_dir: str, token: str) -> bool:
                 while len(parts) < 5:
                     parts.append("—")
                 commit_md, cov_md = metrics[repo]
-                lines[idx] = f"| {parts[0]} | {parts[1]} | {parts[2]} | {commit_md} | {cov_md} |"
+                lines[idx] = (
+                    f"| {parts[0]} | {parts[1]} | {parts[2]} "
+                    f"| {commit_md} | {cov_md} |"
+                )
                 break
     new_txt: str = "\n".join(lines) + ("\n" if old_txt.endswith("\n") else "")
     if new_txt != old_txt:
@@ -123,9 +137,12 @@ def update_readme(base_dir: str, token: str) -> bool:
     return False
 
 
-def main() -> int:
+def main(argv: Optional[List[str]] = None) -> int:
     """Point d'entrée CLI pour la mise à jour des métriques README."""
-    changed: bool = update_readme(ROOT_DIR, os.environ.get("GH_TOKEN", ""))
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--base-dir", default=ROOT_DIR)
+    args = parser.parse_args(argv)
+    changed: bool = update_readme(args.base_dir, os.environ.get("GH_TOKEN", ""))
     print(f"[OK] README.md mis à jour : {changed}", flush=True)
     return 0
 

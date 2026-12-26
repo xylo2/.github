@@ -23,7 +23,7 @@ jobs:
       - name: Mettre à jour commits et couvertures dans README.md
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python tools/update_readme_metrics.py
+        run: python -m tools.update_readme_metrics
 
       - name: Valider la documentation
         run: python tools/run_tests_clip.py
