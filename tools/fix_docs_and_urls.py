@@ -19,7 +19,6 @@ REPOS: Tuple[str, ...] = (
     "AIChromeExtension",
 )
 
-
 def _set_ci_badge_in_line(line: str, repo: str, repo_url: str, badge_md: str) -> str:
     """Renseigne la colonne Statut CI de la ligne du dépôt si absente."""
     marker: str = f"**[{repo}]({repo_url})**"
@@ -31,7 +30,6 @@ def _set_ci_badge_in_line(line: str, repo: str, repo_url: str, badge_md: str) ->
     cells[2] = badge_md
     return "| " + " | ".join(cells) + " |"
 
-
 def fix_readme_urls(base_dir: str) -> List[str]:
     """Restaure les URLs complètes des 9 dépôts et ajoute les badges CI."""
     readme_p: str = os.path.join(base_dir, "README.md")
@@ -41,7 +39,7 @@ def fix_readme_urls(base_dir: str) -> List[str]:
     owner_url: str = gh_root + "/xylo2/"
     with open(readme_p, "r", encoding="utf-8") as f_in:
         txt: str = f_in.read()
-    new_txt: str = txt
+    new_txt: str = txt.replace(owner_url + "Anonymizer", owner_url + "AnonVault")
     for repo in REPOS:
         repo_url: str = owner_url + repo
         new_txt = new_txt.replace(f"[{repo}]({gh_root})", f"[{repo}]({repo_url})")
@@ -59,7 +57,6 @@ def fix_readme_urls(base_dir: str) -> List[str]:
             f_out.write(final_txt)
         return ["README.md"]
     return []
-
 
 def cleanup_temp_files(base_dir: str) -> List[str]:
     """Nettoie les résidus temporaires à la racine via TestsRunner."""
