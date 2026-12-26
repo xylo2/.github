@@ -20,16 +20,22 @@ from tools.fix_docs_and_urls import REPOS  # noqa: E402
 
 OWNER: str = "xylo2"
 
-
 def _api_root() -> str:
     """Construit la racine de l'API REST GitHub."""
     return "https://" + "api.github." + "com"
-
 
 def _gh_root() -> str:
     """Construit la racine web GitHub."""
     return "https://" + "github." + "com"
 
+class _NoAuthRedirectHandler(urllib.request.HTTPRedirectHandler):
+    """Supprime l'en-tête Authorization lors d'une redirection vers un hôte externe."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        new_req = super().redirect_request(req, fp, code, msg, headers, newurl)
+        if new_req is not None and not newurl.startswith(_api_root()):
+            new_req.remove_header("Authorization")
+        return new_req
 
 def _github_get(url: str, token: str) -> bytes:
     """Effectue une requête GET authentifiée sur GitHub."""
@@ -41,9 +47,9 @@ def _github_get(url: str, token: str) -> bytes:
     if token:
         headers["Authorization"] = f"Bearer {token}"
     req = urllib.request.Request(url, headers=headers)
-    with urllib.request.urlopen(req, timeout=20) as resp:
+    opener = urllib.request.build_opener(_NoAuthRedirectHandler)
+    with opener.open(req, timeout=20) as resp:
         return resp.read()
-
 
 def _format_commit_entry(top: Dict[str, Any], repo: str) -> str:
     """Formate la cellule Markdown du dernier commit à partir de la réponse API."""
@@ -59,7 +65,6 @@ def _format_commit_entry(top: Dict[str, Any], repo: str) -> str:
     commit_url: str = f"{_gh_root()}/{OWNER}/{repo}/commit/{sha}"
     return f"`{raw_date}` — [{safe_msg}]({commit_url})"
 
-
 def _fetch_last_commit(repo: str, token: str) -> str:
     """Récupère la cellule Markdown du dernier commit d'un dépôt."""
     url: str = f"{_api_root()}/repos/{OWNER}/{repo}/commits?per_page=1"
@@ -67,10 +72,9 @@ def _fetch_last_commit(repo: str, token: str) -> str:
         commits: Any = json.loads(_github_get(url, token).decode("utf-8"))
         if isinstance(commits, list) and commits:
             return _format_commit_entry(next(iter(commits)), repo)
-    except (urllib.error.URLError, KeyError, ValueError):
-        pass
+    except (urllib.error.URLError, KeyError, ValueError) as exc:
+        print(f"[WARN] {repo} commit : {exc}", flush=True)
     return "—"
-
 
 def _read_coverage_from_zip(zip_bytes: bytes) -> str:
     """Extrait le pourcentage depuis coverage.txt dans une archive ZIP d'artefact."""
@@ -82,7 +86,6 @@ def _read_coverage_from_zip(zip_bytes: bytes) -> str:
                     return f"`{pct}`" if "%" in pct else f"`{pct} %`"
     return "—"
 
-
 def _fetch_coverage(repo: str, token: str) -> str:
     """Télécharge le dernier artefact coverage-pct non expiré d'un dépôt."""
     url: str = (
@@ -91,7 +94,10 @@ def _fetch_coverage(repo: str, token: str) -> str:
     )
     try:
         data: Dict[str, Any] = json.loads(_github_get(url, token).decode("utf-8"))
-        for art in data.get("artifacts", []):
+        artifacts: List[Dict[str, Any]] = data.get("artifacts", [])
+        if not artifacts:
+            print(f"[WARN] {repo} coverage : aucun artefact coverage-pct", flush=True)
+        for art in artifacts:
             if art.get("expired"):
                 continue
             dl_url: str = str(art.get("archive_download_url", ""))
@@ -99,10 +105,9 @@ def _fetch_coverage(repo: str, token: str) -> str:
                 res: str = _read_coverage_from_zip(_github_get(dl_url, token))
                 if res != "—":
                     return res
-    except (urllib.error.URLError, zipfile.BadZipFile, KeyError, ValueError):
-        pass
+    except (urllib.error.URLError, zipfile.BadZipFile, KeyError, ValueError) as exc:
+        print(f"[WARN] {repo} coverage : {exc}", flush=True)
     return "—"
-
 
 def update_readme(base_dir: str, token: str) -> bool:
     """Met à jour les colonnes Dernier commit et Couverture dans README.md."""
@@ -136,7 +141,6 @@ def update_readme(base_dir: str, token: str) -> bool:
         return True
     return False
 
-
 def main(argv: Optional[List[str]] = None) -> int:
     """Point d'entrée CLI pour la mise à jour des métriques README."""
     parser = argparse.ArgumentParser()
@@ -145,7 +149,6 @@ def main(argv: Optional[List[str]] = None) -> int:
     changed: bool = update_readme(args.base_dir, os.environ.get("GH_TOKEN", ""))
     print(f"[OK] README.md mis à jour : {changed}", flush=True)
     return 0
-
 
 if __name__ == "__main__":
     raise SystemExit(main())
