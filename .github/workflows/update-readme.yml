@@ -27,7 +27,7 @@ jobs:
         env:
           GIT_HOST: github.com
           PKG_REPO: xylo2/TestsRunner.git
-        run: pip install "git+https://${GIT_HOST}/${PKG_REPO}"
+        run: pip install "git+https://${{ env.GIT_HOST }}/${{ env.PKG_REPO }}"
 
       - name: Mettre à jour commits et couvertures dans README.md
         env:

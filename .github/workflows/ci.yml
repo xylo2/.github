@@ -26,7 +26,7 @@ jobs:
         env:
           GIT_HOST: github.com
           PKG_REPO: xylo2/TestsRunner.git
-        run: pip install "git+https://${GIT_HOST}/${PKG_REPO}"
+        run: pip install "git+https://${{ env.GIT_HOST }}/${{ env.PKG_REPO }}"
 
       - name: Exécuter la validation et les tests
         run: python tools/run_tests_clip.py
