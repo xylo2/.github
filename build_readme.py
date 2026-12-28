@@ -32,6 +32,26 @@ EXT_SOURCES = {
         "perroquets stochastiques (ACM FAccT 2021)",
         ("dl.acm", "org", "doi/10.1145/3442188.3445922"),
     ),
+    "LINK_SRC_GRAPHITE": (
+        "Graphite / Search Engine Land",
+        (
+            "searchengineland",
+            "com",
+            "nearly-half-online-articles-ai-generated-study-478233",
+        ),
+    ),
+    "LINK_SRC_AHREFS": (
+        "Ahrefs",
+        ("ahrefs", "com", "blog/what-percentage-of-new-content-is-ai-generated/"),
+    ),
+    "LINK_SRC_NATURE_COLLAPSE": (
+        "Nature",
+        ("www.nature", "com", "articles/s41586-024-07566-y"),
+    ),
+    "LINK_SRC_ICML_COLLAPSE": (
+        "ICML 2025",
+        ("icml", "cc", "virtual/2025/poster/44713"),
+    ),
     "LINK_SRC_MIT_SAMA": (
         "MIT AI Risk Repository (Incident 450)",
         (
@@ -49,8 +69,6 @@ EXT_SOURCES = {
             "article/data-workers-and-the-mental-toll-of-cleaning-the-internet",
         ),
     ),
-}
-EXT_SOURCES_MORE = {
     "LINK_SRC_GUARDIAN_ROBOT": (
         "The Guardian",
         (
@@ -64,6 +82,8 @@ EXT_SOURCES_MORE = {
         "BBC News",
         ("www.bbc", "com", "news/articles/ckvgyml6pdm9o"),
     ),
+}
+EXT_SOURCES_MORE = {
     "LINK_SRC_PHYGITAL": (
         "Baromètre Phygital Workplace 2026",
         (
@@ -76,6 +96,14 @@ EXT_SOURCES_MORE = {
     "LINK_SRC_OPINIONWAY": (
         "étude OpinionWay d'octobre 2026",
         ("www.olacombe", "com", "insights/agents-ia-pme-avant-de-deleguer"),
+    ),
+    "LINK_SRC_FTI": (
+        "enquête FTI Consulting 2026",
+        (
+            "www.fticonsulting",
+            "com",
+            "fr-fr/france/newsroom/large-companies-slowing-down-adoption-ai",
+        ),
     ),
     "LINK_SRC_NBER_PROD": (
         "NBER (Working Paper 34836)",
@@ -110,16 +138,6 @@ EXT_SOURCES_MORE = {
             "quand-on-gratte-un-peu-les-burn-out-ia-debarquent-en-france-2255258",
         ),
     ),
-}
-EXT_SOURCES_INFRA = {
-    "LINK_SRC_FTI": (
-        "enquête FTI Consulting 2026",
-        (
-            "www.fticonsulting",
-            "com",
-            "fr-fr/france/newsroom/large-companies-slowing-down-adoption-ai",
-        ),
-    ),
     "LINK_SRC_IEA": (
         "rapport Energy and AI de l'AIE",
         ("www.iea", "org", "reports/energy-and-ai/energy-demand-from-ai"),
@@ -149,6 +167,8 @@ EXT_SOURCES_INFRA = {
             "setting-new-sustainability-standards/",
         ),
     ),
+}
+EXT_SOURCES_ECON = {
     "LINK_SRC_NATICK": (
         "Project Natick",
         ("www.microsoft", "com", "en-us/research/project/natick/"),
@@ -173,8 +193,53 @@ EXT_SOURCES_INFRA = {
         "note d'analyse Gartner 2026",
         ("www.gartner", "com", "en/documents/7018898"),
     ),
+    "LINK_SRC_SUBSIDY_36KR": (
+        "analyse économique 36Kr",
+        ("eu.36kr", "com", "en/p/3856818962437125"),
+    ),
+    "LINK_SRC_MORNINGSTAR_S1": (
+        "dossier S-1 analysé par Morningstar",
+        ("www.morningstar", "com", "stocks/where-anthropics-revenue-goes-why-it-matters"),
+    ),
+    "LINK_SRC_AI_GRAVEYARD": (
+        "TechCrunch AI Graveyard",
+        (
+            "techcrunch",
+            "com",
+            "2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-"
+            "that-didnt-make-it/",
+        ),
+    ),
+    "LINK_SRC_FRONTIER_LABS": (
+        "Frontier Lab Tracker",
+        ("presenc", "ai", "research/frontier-lab-tracker-thinking-machines-ssi-xai-2026"),
+    ),
+    "LINK_SRC_OPENAI_90B": (
+        "The Next Web / The Information",
+        ("thenextweb", "com", "news/openai-compute-bill-90-billion-2027-ipo"),
+    ),
+    "LINK_SRC_NEOCLOUDS_DEBT": (
+        "Inside Deep Tech",
+        ("www.insidedeeptech", "com", "coreweave-ai-neocloud-gpu-fleet-debt-full-guide/"),
+    ),
+    "LINK_SRC_TECHCRUNCH_20K": (
+        "TechCrunch",
+        (
+            "techcrunch",
+            "com",
+            "2025/03/05/openai-reportedly-plans-to-charge-up-to-20000-a-month-"
+            "for-specialized-ai-agents/",
+        ),
+    ),
+    "LINK_SRC_GEMINI_DEPRECATIONS": (
+        "Google AI Studio Deprecations",
+        ("aistudio.google", "com", "docs/deprecations"),
+    ),
+    "LINK_SRC_EPOCH_OPEN": (
+        "observatoire Epoch AI",
+        ("epoch", "ai", "data-insights/laptop-open-models-eci-gap"),
+    ),
 }
-
 
 def build_replacements() -> dict[str, str]:
     """Assemble le dictionnaire complet balise -> lien Markdown."""
@@ -182,12 +247,11 @@ def build_replacements() -> dict[str, str]:
     gh_prefix = "https://github" + ".com/xylo2/"
     for key, repo in GH_PROJECTS:
         links["{{" + key + "}}"] = "[" + repo + "](" + gh_prefix + repo + ")"
-    merged = {**EXT_SOURCES, **EXT_SOURCES_MORE, **EXT_SOURCES_INFRA}
+    merged = {**EXT_SOURCES, **EXT_SOURCES_MORE, **EXT_SOURCES_ECON}
     for key, (label, (host, tld, path)) in merged.items():
         url = "https://" + host + "." + tld + "/" + path
         links["{{" + key + "}}"] = "[" + label + "](" + url + ")"
     return links
-
 
 def main() -> None:
     """Génère profile/README.md et vérifie qu'aucune balise ne subsiste."""
@@ -202,7 +266,6 @@ def main() -> None:
         raise ValueError(f"Balises non remplacées : {', '.join(leftover)}")
     output_path.write_text(content, encoding="utf-8")
     print(f"[OK] {output_path} généré et vérifié depuis {template_path}")
-
 
 if __name__ == "__main__":
     main()
