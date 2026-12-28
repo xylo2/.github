@@ -239,6 +239,10 @@ EXT_SOURCES_ECON = {
         "observatoire Epoch AI",
         ("epoch", "ai", "data-insights/laptop-open-models-eci-gap"),
     ),
+    "LINK_SRC_ANTHROPIC_SKILLS": (
+        "Anthropic en janvier 2026", 
+        ("www.anthropic", "com", "research/AI-assistance-coding-skills")
+    )
 }
 
 def build_replacements() -> dict[str, str]:

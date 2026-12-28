@@ -63,6 +63,8 @@ Utiliser l'IA au quotidien, en consignant systématiquement chaque session dans 
 2. **Des preuves mécaniques :** Tests isolés sur Windows et Linux (>= 85 % de couverture), audit statique AST et scénarios E2E sous Chromium réel.
 3. **Un objectif clair : m'en passer :** Dès que ces briques seront solides, je reprendrai entièrement la main sur le code pour le relire, le comprendre et le faire évoluer seule.
 
+**Le piège de la dette de compréhension :** Déléguer trop de code à l'IA empêche de construire son propre modèle mental du projet. Une étude contrôlée publiée par {{LINK_SRC_ANTHROPIC_SKILLS}} montre ainsi que les développeurs assistés par IA perdent **17 %** en capacité de compréhension et de débogage par rapport à ceux qui codent seuls. Le jour où l'IA bloque sur un bug complexe, on se retrouve soit prisonnier de l'outil, soit obligé de faire un lourd travail de rétro-ingénierie (*reverse engineering*) sur un code qu'on n'a pas écrit.
+
 ---
 
 ## 📊 Dossier sourcé : ce que disent vraiment les faits
@@ -91,6 +93,7 @@ Le Web récent est déjà saturé de textes générés par IA, ce qui dégrade l
 * **L'effondrement par consanguinité :** Les travaux de Shumailov et al. dans {{LINK_SRC_NATURE_COLLAPSE}} (juillet 2024) et à {{LINK_SRC_ICML_COLLAPSE}} (2025) montrent qu'entraîner des IA sur un Web envahi par leurs propres textes efface les nuances rares, uniformise les réponses et fait stagner, voire régresser, la qualité globale.
 
 </details>
+
 ### 🏢 3. En entreprise : illusion managériale, productivité nulle et épuisement
 Éloignés des contraintes techniques du terrain, de nombreux dirigeants cèdent aux promesses commerciales, mais les gains de productivité peinent à apparaître tandis que la surcharge mentale des équipes explose.
 
