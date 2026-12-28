@@ -72,41 +72,71 @@ Ma méfiance envers ces outils ne relève pas d'un simple ressenti, mais de la n
 ### 🧠 1. Des statistiques avant tout, pas de la compréhension
 Les modèles actuels prédisent le mot suivant par calcul de probabilités, sans aucune compréhension réelle du sens ni de l'architecture d'un logiciel.
 
+<details>
+<summary>De Dartmouth (1956) aux perroquets stochastiques</summary>
+
 * **Un nom né pour lever des fonds (1956) :** L'expression « Intelligence Artificielle » a été forgée dans la [proposition officielle du 31 août 1955](https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1904) en vue de l'atelier d'été de **1956** au Dartmouth College (organisé par John McCarthy, Marvin Minsky, Nathaniel Rochester et Claude Shannon) pour explorer la simulation du langage et du raisonnement formel.
 * **Le moteur moderne (2017) :** La vague actuelle repose en réalité sur l'architecture Transformer, publiée en **juin 2017** par huit chercheurs de Google ([article Attention Is All You Need](https://arxiv.org/abs/1706.03762)).
 * **Des « perroquets stochastiques » (2021) :** Comme l'ont démontré les chercheuses Emily M. Bender et Timnit Gebru dès **mars 2021** dans leur étude sur les [perroquets stochastiques (ACM FAccT 2021)](https://dl.acm.org/doi/10.1145/3442188.3445922), ces modèles assemblent statistiquement le jeton suivant selon des probabilités apprises, sans accès au sens ni logique d'ensemble.
 
+</details>
+
 ### ♻️ 2. La pollution du Web et le plafond de verre (« Model Collapse »)
 Le Web récent est déjà saturé de textes générés par IA, ce qui dégrade la qualité des futurs modèles entraînés en boucle dessus.
 
+<details>
+<summary>Pourquoi le Web saturé d'IA fait stagner les modèles</summary>
+
 * **Près de la moitié du Web récent :** Selon l'étude [Graphite / Search Engine Land](https://searchengineland.com/nearly-half-online-articles-ai-generated-study-478233) (mai 2026 sur 55 000 pages de Common Crawl), **49,9 % des articles publiés au 1er trimestre 2026** sont majoritairement générés par IA (et jusqu'à **74,2 %** des nouvelles pages contiennent de l'IA selon [Ahrefs](https://ahrefs.com/blog/what-percentage-of-new-content-is-ai-generated/) en mai 2025).
 * **L'effondrement par consanguinité :** Les travaux de Shumailov et al. dans [Nature](https://www.nature.com/articles/s41586-024-07566-y) (juillet 2024) et à [ICML 2025](https://icml.cc/virtual/2025/poster/44713) (2025) montrent qu'entraîner des IA sur un Web envahi par leurs propres textes efface les nuances rares, uniformise les réponses et fait stagner, voire régresser, la qualité globale.
+
+</details>
 ### 🏢 3. En entreprise : illusion managériale, productivité nulle et épuisement
 Éloignés des contraintes techniques du terrain, de nombreux dirigeants cèdent aux promesses commerciales, mais les gains de productivité peinent à apparaître tandis que la surcharge mentale des équipes explose.
+
+<details>
+<summary>Les chiffres en entreprise : projets annulés et « AI brain fry »</summary>
 
 * **Un fossé entre direction et terrain :** En France, le [Baromètre Phygital Workplace 2026](https://www.focusrh.com/strategie-rh/organisation-et-conseil/barometre-phygital-workplace-2026-l-ia-s-impose-les-entreprises-s-organisent-encore-36299.html) (Julhiet Sterwen / Ifop, avril 2026) montre que **85 % des managers déclarent utiliser l'IA contre seulement 44 % des collaborateurs**, tandis que **69 % des dirigeants de PME** envisagent des agents autonomes alors que seuls **8 %** les utilisent réellement ([étude OpinionWay d'octobre 2026](https://www.olacombe.com/insights/agents-ia-pme-avant-de-deleguer)).
 * **Des projets freinés et aucun gain mesurable :** Selon l'[enquête FTI Consulting 2026](https://www.fticonsulting.com/fr-fr/france/newsroom/large-companies-slowing-down-adoption-ai) (1 600 décideurs), **60 % des grandes entreprises (et 53 % en France)** ont ralenti, suspendu ou annulé un projet d'IA sur les douze derniers mois, et une étude du [NBER (Working Paper 34836)](https://www.nber.org/digest/202605/global-evidence-business-use-ai) (mai 2026, 6 000 dirigeants) révèle que **89 % des entreprises ne constatent aucun impact sur leur productivité** (+0,29 % en moyenne).
 * **Coupes sociales et « AI brain fry » :** Plus de **205 000 suppressions de postes liées à l'IA** ont été annoncées en **2026** ([Programs.com AI Layoffs Tracker](https://programs.com/resources/ai-layoffs/)), forçant certains géants comme [Klarna](https://www.digitalapplied.com/blog/klarna-reverses-ai-layoffs-replacing-700-workers-backfired) à réembaucher face à la baisse de qualité. Pour les salariés restants, l'IA allonge la journée de travail ([NBER Working Paper 33536](https://www.nber.org/papers/w33536)) et provoque un phénomène d'[« AI brain fry »](https://www.bcg.com/news/5march2026-when-using-ai-leads-brain-fry) (BCG / Harvard Business Review, mars 2026, 1 488 salariés) : superviser des flux IA augmente la surcharge d'information de **19 %**, les erreurs majeures de **39 %**, et pousse **34 %** des salariés touchés à envisager de démissionner (un phénomène d'usure également observé en France par [Les Échos](https://www.lesechos.fr/travailler-mieux/travailler-avec-lia/le-sujet-remonte-tres-vite-quand-on-gratte-un-peu-les-burn-out-ia-debarquent-en-france-2255258) en octobre 2026).
 
+</details>
+
 ### ⛓️ 4. L'exploitation humaine invisible derrière les données et la robotique
 Derrière l'illusion d'une machine autonome se cache une main-d'œuvre précaire dans les pays du Sud, exposée à des traumatismes graves ou filmée pour entraîner son propre remplacement.
+
+<details>
+<summary>Derrière le rideau : modération traumatique et captation vidéo</summary>
 
 * **Le filtrage traumatisant des données :** Pour entraîner les garde-fous, des sous-traitants au Kenya ou aux Philippines payés entre **1,32 $ et 2 $ de l'heure** ([MIT AI Risk Repository (Incident 450)](https://airisk.mit.edu/ai-incidents/450-kenyan-data-annotators-allegedly-exposed-to-graphic-content-for-openais-ai)) doivent visionner et étiqueter des milliers de vidéos d'une violence extrême (meurtres, tortures, pédocriminalité).
 * **Un coût psychologique sévère :** Selon une synthèse publiée par [Think Global Health](https://www.thinkglobalhealth.org/article/data-workers-and-the-mental-toll-of-cleaning-the-internet) (octobre 2026), plus de la moitié des modérateurs interrogés en Afrique souffrent de détresse psychologique modérée à sévère (jusqu'à **78 %** chez les sous-traitants de Meta).
 * **Filmer ses propres gestes pour former des robots :** Comme le révèlent [The Guardian](https://www.theguardian.com/global-development/2026/jun/24/indian-factory-workers-told-film-themselves-for-ai-robots) (juin 2026) et la [BBC News](https://www.bbc.com/news/articles/ckvgyml6pdm9o) (octobre 2026), des milliers d'ouvriers en Inde et en Asie du Sud-Est sont payés **2 à 3 $ de l'heure** pour porter des caméras frontales toute la journée et filmer chacun de leurs gestes afin d'entraîner les futurs robots humanoïdes destinés à remplacer leurs emplois.
 
+</details>
+
 ### ⚡ 5. L'impact physique des centres de données (électricité, eau et refroidissement)
 Faire tourner ces calculs statistiques exige une infrastructure énergétique et hydrique colossale.
+
+<details>
+<summary>Consommation électrique, eau et refroidissement extrême</summary>
 
 * **Une consommation électrique qui explose :** Selon l'Agence internationale de l'énergie ([rapport Energy and AI de l'AIE](https://www.iea.org/reports/energy-and-ai/energy-demand-from-ai)), les centres de données ont consommé **415 TWh en 2024** (1,5 % de l'électricité mondiale) et pourraient atteindre **945 TWh d'ici 2030**, le refroidissement absorbant jusqu'à **30 %** de cette énergie.
 * **Des stratégies de refroidissement extrêmes :** Environ **34 % des capacités IA** sont implantées dans des zones en stress hydrique élevé ([Powering Artificial Intelligence](https://www.iea.org/files/cd360a30-aaef-43cd-84e6-a125c3a0bc67/PoweringArtificialIntelligence.pdf)). Les opérateurs généralisent le [refroidissement liquide direct sur puce](https://www.iea-4e.org/wp-content/uploads/2026/02/EDNA-2026-LIQUID-COOLING-IN-DATA-CENTRES3.pdf) (rapport IEA 4E EDNA de février 2026), l'[implantation dans des régions au climat froid](https://w.media/special-feature-just-chill-cooling-innovations-in-nordic-data-centers-setting-new-sustainability-standards/) (Suède, Finlande, Canada) et ont même testé l'immersion sous-marine avec le [Project Natick](https://www.microsoft.com/en-us/research/project/natick/) de Microsoft en mer du Nord (finalement [abandonné au profit du refroidissement terrestre](https://emergedge.com/blog/why-microsoft-abandoned-its-successful-underwater-data-center-project)).
 
+</details>
+
 ### 💸 6. La bulle circulaire des processeurs et le mur financier (2027–2028)
 Seuls les vendeurs de matériel dégagent des profits massifs, tandis que les éditeurs de modèles vendent à perte dans un circuit financier fermé qui pousse vers les solutions locales.
+
+<details>
+<summary>Financement circulaire et mur financier de 2027–2028</summary>
 
 * **Un financement circulaire à plus de 1 000 milliards :** **Nvidia**, **Microsoft**, **Google** et **Amazon** investissent des dizaines de milliards dans des start-up qui réinjectent aussitôt cet argent en achats de GPU et de cloud chez ces mêmes investisseurs ([analyse Goldman Sachs 2026](https://www.goldmansachs.com/insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-2026) ; [note d'analyse Gartner 2026](https://www.gartner.com/en/documents/7018898)).
 * **Des abonnements vendus 10 à 70 fois à perte :** Alors que Nvidia et TSMC engrangent des profits records, OpenAI et Anthropic subventionnent massivement les forfaits intensifs à 200 $/mois ([analyse économique 36Kr](https://eu.36kr.com/en/p/3856818962437125) ; [dossier S-1 analysé par Morningstar](https://www.morningstar.com/stocks/where-anthropics-revenue-goes-why-it-matters)), et environ **5 600 start-up d'IA** ont déjà fermé entre 2025 et 2026 ([TechCrunch AI Graveyard](https://techcrunch.com/2026/11/14/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/) ; [Frontier Lab Tracker](https://presenc.ai/research/frontier-lab-tracker-thinking-machines-ssi-xai-2026)).
 * **Le mur de 2027–2028 et le retour au local :** Avec une facture de calcul d'OpenAI estimée à **90 milliards de dollars en 2027** ([The Next Web / The Information](https://thenextweb.com/news/openai-compute-bill-90-billion-2027-ipo)) et l'endettement des *néoclouds* ([Inside Deep Tech](https://www.insidedeeptech.com/coreweave-ai-neocloud-gpu-fleet-debt-full-guide/)), les tarifs montent déjà (paliers à 500 $/mois et visés jusqu'à 20 000 $/mois selon [TechCrunch](https://techcrunch.com/2025/03/05/openai-reportedly-plans-to-charge-up-to-20000-a-month-for-specialized-ai-agents/)) tandis que les anciens modèles sont retirés aux particuliers ([Google AI Studio Deprecations](https://aistudio.google.com/docs/deprecations)). L'avenir appartient aux modèles ouverts locaux (*open-weight*), qui rattrapent les géants avec seulement 4 mois de décalage grâce à la distillation, l'architecture *Mixture of Experts* et la quantification 4 bits ([observatoire Epoch AI](https://epoch.ai/data-insights/laptop-open-models-eci-gap)).
+
+</details>
 
 ---
 

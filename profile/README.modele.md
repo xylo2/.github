@@ -72,41 +72,71 @@ Ma méfiance envers ces outils ne relève pas d'un simple ressenti, mais de la n
 ### 🧠 1. Des statistiques avant tout, pas de la compréhension
 Les modèles actuels prédisent le mot suivant par calcul de probabilités, sans aucune compréhension réelle du sens ni de l'architecture d'un logiciel.
 
+<details>
+<summary>De Dartmouth (1956) aux perroquets stochastiques</summary>
+
 * **Un nom né pour lever des fonds (1956) :** L'expression « Intelligence Artificielle » a été forgée dans la {{LINK_SRC_DARTMOUTH}} en vue de l'atelier d'été de **1956** au Dartmouth College (organisé par John McCarthy, Marvin Minsky, Nathaniel Rochester et Claude Shannon) pour explorer la simulation du langage et du raisonnement formel.
 * **Le moteur moderne (2017) :** La vague actuelle repose en réalité sur l'architecture Transformer, publiée en **juin 2017** par huit chercheurs de Google ({{LINK_SRC_TRANSFORMER}}).
 * **Des « perroquets stochastiques » (2021) :** Comme l'ont démontré les chercheuses Emily M. Bender et Timnit Gebru dès **mars 2021** dans leur étude sur les {{LINK_SRC_PARROTS}}, ces modèles assemblent statistiquement le jeton suivant selon des probabilités apprises, sans accès au sens ni logique d'ensemble.
 
+</details>
+
 ### ♻️ 2. La pollution du Web et le plafond de verre (« Model Collapse »)
 Le Web récent est déjà saturé de textes générés par IA, ce qui dégrade la qualité des futurs modèles entraînés en boucle dessus.
 
+<details>
+<summary>Pourquoi le Web saturé d'IA fait stagner les modèles</summary>
+
 * **Près de la moitié du Web récent :** Selon l'étude {{LINK_SRC_GRAPHITE}} (mai 2026 sur 55 000 pages de Common Crawl), **49,9 % des articles publiés au 1er trimestre 2026** sont majoritairement générés par IA (et jusqu'à **74,2 %** des nouvelles pages contiennent de l'IA selon {{LINK_SRC_AHREFS}} en mai 2025).
 * **L'effondrement par consanguinité :** Les travaux de Shumailov et al. dans {{LINK_SRC_NATURE_COLLAPSE}} (juillet 2024) et à {{LINK_SRC_ICML_COLLAPSE}} (2025) montrent qu'entraîner des IA sur un Web envahi par leurs propres textes efface les nuances rares, uniformise les réponses et fait stagner, voire régresser, la qualité globale.
+
+</details>
 ### 🏢 3. En entreprise : illusion managériale, productivité nulle et épuisement
 Éloignés des contraintes techniques du terrain, de nombreux dirigeants cèdent aux promesses commerciales, mais les gains de productivité peinent à apparaître tandis que la surcharge mentale des équipes explose.
+
+<details>
+<summary>Les chiffres en entreprise : projets annulés et « AI brain fry »</summary>
 
 * **Un fossé entre direction et terrain :** En France, le {{LINK_SRC_PHYGITAL}} (Julhiet Sterwen / Ifop, avril 2026) montre que **85 % des managers déclarent utiliser l'IA contre seulement 44 % des collaborateurs**, tandis que **69 % des dirigeants de PME** envisagent des agents autonomes alors que seuls **8 %** les utilisent réellement ({{LINK_SRC_OPINIONWAY}}).
 * **Des projets freinés et aucun gain mesurable :** Selon l'{{LINK_SRC_FTI}} (1 600 décideurs), **60 % des grandes entreprises (et 53 % en France)** ont ralenti, suspendu ou annulé un projet d'IA sur les douze derniers mois, et une étude du {{LINK_SRC_NBER_PROD}} (mai 2026, 6 000 dirigeants) révèle que **89 % des entreprises ne constatent aucun impact sur leur productivité** (+0,29 % en moyenne).
 * **Coupes sociales et « AI brain fry » :** Plus de **205 000 suppressions de postes liées à l'IA** ont été annoncées en **2026** ({{LINK_SRC_LAYOFFS}}), forçant certains géants comme {{LINK_SRC_KLARNA}} à réembaucher face à la baisse de qualité. Pour les salariés restants, l'IA allonge la journée de travail ({{LINK_SRC_NBER_HOURS}}) et provoque un phénomène d'{{LINK_SRC_BRAIN_FRY}} (BCG / Harvard Business Review, mars 2026, 1 488 salariés) : superviser des flux IA augmente la surcharge d'information de **19 %**, les erreurs majeures de **39 %**, et pousse **34 %** des salariés touchés à envisager de démissionner (un phénomène d'usure également observé en France par {{LINK_SRC_LESECHOS}} en octobre 2026).
 
+</details>
+
 ### ⛓️ 4. L'exploitation humaine invisible derrière les données et la robotique
 Derrière l'illusion d'une machine autonome se cache une main-d'œuvre précaire dans les pays du Sud, exposée à des traumatismes graves ou filmée pour entraîner son propre remplacement.
+
+<details>
+<summary>Derrière le rideau : modération traumatique et captation vidéo</summary>
 
 * **Le filtrage traumatisant des données :** Pour entraîner les garde-fous, des sous-traitants au Kenya ou aux Philippines payés entre **1,32 $ et 2 $ de l'heure** ({{LINK_SRC_MIT_SAMA}}) doivent visionner et étiqueter des milliers de vidéos d'une violence extrême (meurtres, tortures, pédocriminalité).
 * **Un coût psychologique sévère :** Selon une synthèse publiée par {{LINK_SRC_TGH}} (octobre 2026), plus de la moitié des modérateurs interrogés en Afrique souffrent de détresse psychologique modérée à sévère (jusqu'à **78 %** chez les sous-traitants de Meta).
 * **Filmer ses propres gestes pour former des robots :** Comme le révèlent {{LINK_SRC_GUARDIAN_ROBOT}} (juin 2026) et la {{LINK_SRC_BBC_ROBOT}} (octobre 2026), des milliers d'ouvriers en Inde et en Asie du Sud-Est sont payés **2 à 3 $ de l'heure** pour porter des caméras frontales toute la journée et filmer chacun de leurs gestes afin d'entraîner les futurs robots humanoïdes destinés à remplacer leurs emplois.
 
+</details>
+
 ### ⚡ 5. L'impact physique des centres de données (électricité, eau et refroidissement)
 Faire tourner ces calculs statistiques exige une infrastructure énergétique et hydrique colossale.
+
+<details>
+<summary>Consommation électrique, eau et refroidissement extrême</summary>
 
 * **Une consommation électrique qui explose :** Selon l'Agence internationale de l'énergie ({{LINK_SRC_IEA}}), les centres de données ont consommé **415 TWh en 2024** (1,5 % de l'électricité mondiale) et pourraient atteindre **945 TWh d'ici 2030**, le refroidissement absorbant jusqu'à **30 %** de cette énergie.
 * **Des stratégies de refroidissement extrêmes :** Environ **34 % des capacités IA** sont implantées dans des zones en stress hydrique élevé ({{LINK_SRC_IEA_PDF}}). Les opérateurs généralisent le {{LINK_SRC_LIQUID}} (rapport IEA 4E EDNA de février 2026), l'{{LINK_SRC_NORDIC}} (Suède, Finlande, Canada) et ont même testé l'immersion sous-marine avec le {{LINK_SRC_NATICK}} de Microsoft en mer du Nord (finalement {{LINK_SRC_NATICK_END}}).
 
+</details>
+
 ### 💸 6. La bulle circulaire des processeurs et le mur financier (2027–2028)
 Seuls les vendeurs de matériel dégagent des profits massifs, tandis que les éditeurs de modèles vendent à perte dans un circuit financier fermé qui pousse vers les solutions locales.
+
+<details>
+<summary>Financement circulaire et mur financier de 2027–2028</summary>
 
 * **Un financement circulaire à plus de 1 000 milliards :** **Nvidia**, **Microsoft**, **Google** et **Amazon** investissent des dizaines de milliards dans des start-up qui réinjectent aussitôt cet argent en achats de GPU et de cloud chez ces mêmes investisseurs ({{LINK_SRC_GOLDMAN}} ; {{LINK_SRC_GARTNER}}).
 * **Des abonnements vendus 10 à 70 fois à perte :** Alors que Nvidia et TSMC engrangent des profits records, OpenAI et Anthropic subventionnent massivement les forfaits intensifs à 200 $/mois ({{LINK_SRC_SUBSIDY_36KR}} ; {{LINK_SRC_MORNINGSTAR_S1}}), et environ **5 600 start-up d'IA** ont déjà fermé entre 2025 et 2026 ({{LINK_SRC_AI_GRAVEYARD}} ; {{LINK_SRC_FRONTIER_LABS}}).
 * **Le mur de 2027–2028 et le retour au local :** Avec une facture de calcul d'OpenAI estimée à **90 milliards de dollars en 2027** ({{LINK_SRC_OPENAI_90B}}) et l'endettement des *néoclouds* ({{LINK_SRC_NEOCLOUDS_DEBT}}), les tarifs montent déjà (paliers à 500 $/mois et visés jusqu'à 20 000 $/mois selon {{LINK_SRC_TECHCRUNCH_20K}}) tandis que les anciens modèles sont retirés aux particuliers ({{LINK_SRC_GEMINI_DEPRECATIONS}}). L'avenir appartient aux modèles ouverts locaux (*open-weight*), qui rattrapent les géants avec seulement 4 mois de décalage grâce à la distillation, l'architecture *Mixture of Experts* et la quantification 4 bits ({{LINK_SRC_EPOCH_OPEN}}).
+
+</details>
 
 ---
 
