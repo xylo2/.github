@@ -20,28 +20,30 @@ Tous les projets présentés ici sont **100 % locaux, gratuits et open-source (G
 ## 📖 La petite histoire derrière ces dépôts
 
 Tout a commencé avec un projet concret chez moi : un lecteur de musique sans écran piloté par des **cartes RFID** sur un serveur NAS. À destination de mes enfants, il m'a permis il y a quelques années de leur offrir des heures d'écoute (histoires et musique) sans écran. Mais j'avais envie de plus. N'ayant jamais appris le développement mobile, j'ai voulu voir si l'IA pouvait m'aider à créer une application compagnon : c'est ainsi qu'est né **[MediaReader](https://github.com/xylo2/MediaReader)**. En lisant le code généré et en le remaniant à ma sauce, j'ai vu ce qu'il était possible d'amorcer.
-Puis un besoin beaucoup plus vital s'est imposé : **[AnonVault](https://github.com/xylo2/AnonVault)**. Après des années d'errance médicale, j'avais accumulé des années de traces éparpillées (SMS, e-mails, comptes-rendus, enregistrements audio et vidéos) impossibles à trier seule sans oublier l'essentiel ou se noyer dans les détails. Je voulais pouvoir soumettre cette matière à une IA pour m'aider à structurer un dossier clair et faire un pré-bilan à destination d'équipes hospitalières (CHU), mais **hors de question d'envoyer des données médicales ou personnelles (les miennes comme celles de mes proches) sur Internet**. Il me fallait un outil **100 % local** capable d'extraire, transcrire, alléger et anonymiser irréversiblement ces pièces avant toute analyse externe.
+Puis un besoin plus vital est apparu : **[AnonVault](https://github.com/xylo2/AnonVault)**. Après une longue errance médicale, j'avais accumulé des années de traces dispersées (messages, courriels, comptes-rendus, enregistrements audio et vidéo) impossibles à trier seule sans risquer d'omettre un élément clé. Je voulais structurer un pré-bilan clair pour un CHU grâce à une IA, mais **il était hors de question d'envoyer mes données médicales ou celles de mes proches en ligne**. Il me fallait un outil **100 % local** pour extraire, transcrire, alléger et anonymiser ces pièces de façon irréversible.
 
-Le projet a grossi si vite que les allers-retours manuels entre mon éditeur et le navigateur sont devenus ingérables. J'ai alors demandé à l'IA d'ébaucher une extension pour automatiser ces échanges (**[AIChromeExtension](https://github.com/xylo2/AIChromeExtension)**), et la machine s'est emballée. Aujourd'hui, stabiliser cette extension (récemment migrée en TypeScript pour tenter d'endiguer les bugs) me prend énormément d'énergie et freine mes avancées sur **[AnonVault](https://github.com/xylo2/AnonVault)** et **[MediaReader](https://github.com/xylo2/MediaReader)**. C'est même cette spirale qui m'a poussée à créer **[CareBreakAI](https://github.com/xylo2/CareBreakAI)**, une extension bienveillante pour me rappeler de boire, bouger, manger ou dormir quand le code absorbe toute mon attention.
+Le projet a vite pris de l'ampleur et les copier-coller manuels entre éditeur et navigateur sont devenus pénibles. J'ai ébauché l'extension **[AIChromeExtension](https://github.com/xylo2/AIChromeExtension)** pour automatiser ces échanges, mais la stabiliser (notamment après sa migration en TypeScript) me demande beaucoup d'énergie et ralentit mes avancées sur **[AnonVault](https://github.com/xylo2/AnonVault)** et **[MediaReader](https://github.com/xylo2/MediaReader)**. C'est ce rythme effréné qui m'a poussée à créer **[CareBreakAI](https://github.com/xylo2/CareBreakAI)**, une extension qui me rappelle de faire des pauses, de boire et de dormir.
 
 ---
 
-## 🚀 Les 10 dépôts open-source
+## 🚀 Architecture de mes 10 dépôts open-source
 
-Malgré les frustrations du quotidien, prendre du recul sur ces quelques semaines montre un résultat qu'il aurait été impossible d'amorcer seule en si peu de temps : **plus de 450 commits et 10 dépôts autonomes, testés et documentés**.
+Plutôt que de répéter la grille des dépôts épinglés en bas de page, voici comment mes briques logicielles s'articulent localement :
 
-### 🔒 Protéger, transcrire et trier ses documents personnels
-* **[AnonVault](https://github.com/xylo2/AnonVault)** : L'application principale (GUI & CLI) pour rassembler, filtrer, chronologiser et anonymiser des dossiers sensibles avant de les partager.
-* **[TextAnonymizer](https://github.com/xylo2/TextAnonymizer)** : Le moteur qui repère et masque automatiquement les noms, coordonnées et informations confidentielles (y compris sur les images et PDF).
-* **[DocumentExtractor](https://github.com/xylo2/DocumentExtractor)** : Une boîte à outils capable de lire presque tous les formats (bureautique, messageries, archives e-mails, OCR local) et de purger leurs métadonnées cachées.
-* **[ContactsNormalizer](https://github.com/xylo2/ContactsNormalizer)** : Pour remettre de l'ordre dans ses carnets d'adresses, fusionner les doublons et harmoniser les numéros de téléphone.
-* **[AudioTranscriber](https://github.com/xylo2/AudioTranscriber)** : Pour transcrire localement des enregistrements audio ou vidéo (avec distinction des interlocuteurs) et transformer des heures de médias en un texte léger et exploitable.
+```mermaid
+flowchart TD
+    IN[Documents bruts : PDF, Audio, Vidéo, SMS, Mails] --> EXT[DocumentExtractor & AudioTranscriber]
+    CNT[Carnets d'adresses] --> NORM[ContactsNormalizer]
+    EXT --> ANON[TextAnonymizer : caviardage local]
+    NORM --> ANON
+    ANON --> VAULT[AnonVault : dossier chronologique prêt]
+    MEDIA[MediaReader : lecteur local & NAS] -.-> UI[DesktopAppKit : UI accessible]
+    VAULT -.-> UI
+```
 
-### 🎵 Musique, ergonomie & outillage
-* **[MediaReader](https://github.com/xylo2/MediaReader)** : Lecteur musical disponible sur Windows et Android, capable de lire vos fichiers en local comme sur un NAS, et qui recherche et affiche les paroles des chansons de manière synchronisée.
-* **[CareBreakAI](https://github.com/xylo2/CareBreakAI)** : L'extension navigateur née de mes propres nuits blanches, pour rappeler les pauses visuelles (règle 20-20-20), la posture, les repas et l'heure du coucher.
-* **[DesktopAppKit](https://github.com/xylo2/DesktopAppKit)** : Des composants d'interface graphique accessibles (zoom texte, navigation clavier) partagés entre les applications.
-* **[AIChromeExtension](https://github.com/xylo2/AIChromeExtension)**, **[ProjectExporter](https://github.com/xylo2/ProjectExporter)** & **[TestsRunner](https://github.com/xylo2/TestsRunner)** : L'outillage de coulisses qui encadre l'IA au quotidien.
+* **Suite Vie Privée :** [AnonVault](https://github.com/xylo2/AnonVault) orchestre [DocumentExtractor](https://github.com/xylo2/DocumentExtractor), [AudioTranscriber](https://github.com/xylo2/AudioTranscriber), [ContactsNormalizer](https://github.com/xylo2/ContactsNormalizer) et [TextAnonymizer](https://github.com/xylo2/TextAnonymizer).
+* **Applications & UI :** [MediaReader](https://github.com/xylo2/MediaReader) (Windows & Android) et [CareBreakAI](https://github.com/xylo2/CareBreakAI) (navigateur), appuyés sur [DesktopAppKit](https://github.com/xylo2/DesktopAppKit).
+* **Outillage interne :** [AIChromeExtension](https://github.com/xylo2/AIChromeExtension), [ProjectExporter](https://github.com/xylo2/ProjectExporter) et [TestsRunner](https://github.com/xylo2/TestsRunner) encadrent le développement et les tests.
 ---
 
 ## 🔍 Mon retour d'expérience sans filtre sur l'IA
@@ -63,6 +65,8 @@ Utiliser l'IA au quotidien, en consignant systématiquement chaque session dans 
 2. **Des preuves mécaniques :** Tests isolés sur Windows et Linux (>= 85 % de couverture), audit statique AST et scénarios E2E sous Chromium réel.
 3. **Un objectif clair : m'en passer :** Dès que ces briques seront solides, je reprendrai entièrement la main sur le code pour le relire, le comprendre et le faire évoluer seule.
 
+**Le piège de la dette de compréhension :** Déléguer trop de code à l'IA empêche de construire son propre modèle mental du projet. Une étude contrôlée publiée par [Anthropic en janvier 2026](https://www.anthropic.com/research/AI-assistance-coding-skills) montre ainsi que les développeurs assistés par IA perdent **17 %** en capacité de compréhension et de débogage par rapport à ceux qui codent seuls. Le jour où l'IA bloque sur un bug complexe, on se retrouve soit prisonnier de l'outil, soit obligé de faire un lourd travail de rétro-ingénierie (*reverse engineering*) sur un code qu'on n'a pas écrit.
+
 ---
 
 ## 📊 Dossier sourcé : ce que disent vraiment les faits
@@ -81,6 +85,7 @@ Les modèles actuels prédisent le mot suivant par calcul de probabilités, sans
 
 </details>
 
+
 ### ♻️ 2. La pollution du Web et le plafond de verre (« Model Collapse »)
 Le Web récent est déjà saturé de textes générés par IA, ce qui dégrade la qualité des futurs modèles entraînés en boucle dessus.
 
@@ -91,6 +96,7 @@ Le Web récent est déjà saturé de textes générés par IA, ce qui dégrade l
 * **L'effondrement par consanguinité :** Les travaux de Shumailov et al. dans [Nature](https://www.nature.com/articles/s41586-024-07566-y) (juillet 2024) et à [ICML 2025](https://icml.cc/virtual/2025/poster/44713) (2025) montrent qu'entraîner des IA sur un Web envahi par leurs propres textes efface les nuances rares, uniformise les réponses et fait stagner, voire régresser, la qualité globale.
 
 </details>
+
 ### 🏢 3. En entreprise : illusion managériale, productivité nulle et épuisement
 Éloignés des contraintes techniques du terrain, de nombreux dirigeants cèdent aux promesses commerciales, mais les gains de productivité peinent à apparaître tandis que la surcharge mentale des équipes explose.
 
@@ -102,6 +108,7 @@ Le Web récent est déjà saturé de textes générés par IA, ce qui dégrade l
 * **Coupes sociales et « AI brain fry » :** Plus de **205 000 suppressions de postes liées à l'IA** ont été annoncées en **2026** ([Programs.com AI Layoffs Tracker](https://programs.com/resources/ai-layoffs/)), forçant certains géants comme [Klarna](https://www.digitalapplied.com/blog/klarna-reverses-ai-layoffs-replacing-700-workers-backfired) à réembaucher face à la baisse de qualité. Pour les salariés restants, l'IA allonge la journée de travail ([NBER Working Paper 33536](https://www.nber.org/papers/w33536)) et provoque un phénomène d'[« AI brain fry »](https://www.bcg.com/news/5march2026-when-using-ai-leads-brain-fry) (BCG / Harvard Business Review, mars 2026, 1 488 salariés) : superviser des flux IA augmente la surcharge d'information de **19 %**, les erreurs majeures de **39 %**, et pousse **34 %** des salariés touchés à envisager de démissionner (un phénomène d'usure également observé en France par [Les Échos](https://www.lesechos.fr/travailler-mieux/travailler-avec-lia/le-sujet-remonte-tres-vite-quand-on-gratte-un-peu-les-burn-out-ia-debarquent-en-france-2255258) en octobre 2026).
 
 </details>
+
 
 ### ⛓️ 4. L'exploitation humaine invisible derrière les données et la robotique
 Derrière l'illusion d'une machine autonome se cache une main-d'œuvre précaire dans les pays du Sud, exposée à des traumatismes graves ou filmée pour entraîner son propre remplacement.
@@ -115,6 +122,7 @@ Derrière l'illusion d'une machine autonome se cache une main-d'œuvre précaire
 
 </details>
 
+
 ### ⚡ 5. L'impact physique des centres de données (électricité, eau et refroidissement)
 Faire tourner ces calculs statistiques exige une infrastructure énergétique et hydrique colossale.
 
@@ -125,6 +133,7 @@ Faire tourner ces calculs statistiques exige une infrastructure énergétique et
 * **Des stratégies de refroidissement extrêmes :** Environ **34 % des capacités IA** sont implantées dans des zones en stress hydrique élevé ([Powering Artificial Intelligence](https://www.iea.org/files/cd360a30-aaef-43cd-84e6-a125c3a0bc67/PoweringArtificialIntelligence.pdf)). Les opérateurs généralisent le [refroidissement liquide direct sur puce](https://www.iea-4e.org/wp-content/uploads/2026/02/EDNA-2026-LIQUID-COOLING-IN-DATA-CENTRES3.pdf) (rapport IEA 4E EDNA de février 2026), l'[implantation dans des régions au climat froid](https://w.media/special-feature-just-chill-cooling-innovations-in-nordic-data-centers-setting-new-sustainability-standards/) (Suède, Finlande, Canada) et ont même testé l'immersion sous-marine avec le [Project Natick](https://www.microsoft.com/en-us/research/project/natick/) de Microsoft en mer du Nord (finalement [abandonné au profit du refroidissement terrestre](https://emergedge.com/blog/why-microsoft-abandoned-its-successful-underwater-data-center-project)).
 
 </details>
+
 
 ### 💸 6. La bulle circulaire des processeurs et le mur financier (2027–2028)
 Seuls les vendeurs de matériel dégagent des profits massifs, tandis que les éditeurs de modèles vendent à perte dans un circuit financier fermé qui pousse vers les solutions locales.
@@ -137,6 +146,7 @@ Seuls les vendeurs de matériel dégagent des profits massifs, tandis que les é
 * **Le mur de 2027–2028 et le retour au local :** Avec une facture de calcul d'OpenAI estimée à **90 milliards de dollars en 2027** ([The Next Web / The Information](https://thenextweb.com/news/openai-compute-bill-90-billion-2027-ipo)) et l'endettement des *néoclouds* ([Inside Deep Tech](https://www.insidedeeptech.com/coreweave-ai-neocloud-gpu-fleet-debt-full-guide/)), les tarifs montent déjà (paliers à 500 $/mois et visés jusqu'à 20 000 $/mois selon [TechCrunch](https://techcrunch.com/2025/03/05/openai-reportedly-plans-to-charge-up-to-20000-a-month-for-specialized-ai-agents/)) tandis que les anciens modèles sont retirés aux particuliers ([Google AI Studio Deprecations](https://aistudio.google.com/docs/deprecations)). L'avenir appartient aux modèles ouverts locaux (*open-weight*), qui rattrapent les géants avec seulement 4 mois de décalage grâce à la distillation, l'architecture *Mixture of Experts* et la quantification 4 bits ([observatoire Epoch AI](https://epoch.ai/data-insights/laptop-open-models-eci-gap)).
 
 </details>
+
 
 ---
 

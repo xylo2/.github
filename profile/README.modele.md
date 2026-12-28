@@ -20,28 +20,30 @@ Tous les projets présentés ici sont **100 % locaux, gratuits et open-source (G
 ## 📖 La petite histoire derrière ces dépôts
 
 Tout a commencé avec un projet concret chez moi : un lecteur de musique sans écran piloté par des **cartes RFID** sur un serveur NAS. À destination de mes enfants, il m'a permis il y a quelques années de leur offrir des heures d'écoute (histoires et musique) sans écran. Mais j'avais envie de plus. N'ayant jamais appris le développement mobile, j'ai voulu voir si l'IA pouvait m'aider à créer une application compagnon : c'est ainsi qu'est né **{{LINK_MEDIA_READER}}**. En lisant le code généré et en le remaniant à ma sauce, j'ai vu ce qu'il était possible d'amorcer.
-Puis un besoin beaucoup plus vital s'est imposé : **{{LINK_ANON_VAULT}}**. Après des années d'errance médicale, j'avais accumulé des années de traces éparpillées (SMS, e-mails, comptes-rendus, enregistrements audio et vidéos) impossibles à trier seule sans oublier l'essentiel ou se noyer dans les détails. Je voulais pouvoir soumettre cette matière à une IA pour m'aider à structurer un dossier clair et faire un pré-bilan à destination d'équipes hospitalières (CHU), mais **hors de question d'envoyer des données médicales ou personnelles (les miennes comme celles de mes proches) sur Internet**. Il me fallait un outil **100 % local** capable d'extraire, transcrire, alléger et anonymiser irréversiblement ces pièces avant toute analyse externe.
+Puis un besoin plus vital est apparu : **{{LINK_ANON_VAULT}}**. Après une longue errance médicale, j'avais accumulé des années de traces dispersées (messages, courriels, comptes-rendus, enregistrements audio et vidéo) impossibles à trier seule sans risquer d'omettre un élément clé. Je voulais structurer un pré-bilan clair pour un CHU grâce à une IA, mais **il était hors de question d'envoyer mes données médicales ou celles de mes proches en ligne**. Il me fallait un outil **100 % local** pour extraire, transcrire, alléger et anonymiser ces pièces de façon irréversible.
 
-Le projet a grossi si vite que les allers-retours manuels entre mon éditeur et le navigateur sont devenus ingérables. J'ai alors demandé à l'IA d'ébaucher une extension pour automatiser ces échanges (**{{LINK_AI_CHROME}}**), et la machine s'est emballée. Aujourd'hui, stabiliser cette extension (récemment migrée en TypeScript pour tenter d'endiguer les bugs) me prend énormément d'énergie et freine mes avancées sur **{{LINK_ANON_VAULT}}** et **{{LINK_MEDIA_READER}}**. C'est même cette spirale qui m'a poussée à créer **{{LINK_CARE_BREAK}}**, une extension bienveillante pour me rappeler de boire, bouger, manger ou dormir quand le code absorbe toute mon attention.
+Le projet a vite pris de l'ampleur et les copier-coller manuels entre éditeur et navigateur sont devenus pénibles. J'ai ébauché l'extension **{{LINK_AI_CHROME}}** pour automatiser ces échanges, mais la stabiliser (notamment après sa migration en TypeScript) me demande beaucoup d'énergie et ralentit mes avancées sur **{{LINK_ANON_VAULT}}** et **{{LINK_MEDIA_READER}}**. C'est ce rythme effréné qui m'a poussée à créer **{{LINK_CARE_BREAK}}**, une extension qui me rappelle de faire des pauses, de boire et de dormir.
 
 ---
 
-## 🚀 Les 10 dépôts open-source
+## 🚀 Architecture de mes 10 dépôts open-source
 
-Malgré les frustrations du quotidien, prendre du recul sur ces quelques semaines montre un résultat qu'il aurait été impossible d'amorcer seule en si peu de temps : **plus de 450 commits et 10 dépôts autonomes, testés et documentés**.
+Plutôt que de répéter la grille des dépôts épinglés en bas de page, voici comment mes briques logicielles s'articulent localement :
 
-### 🔒 Protéger, transcrire et trier ses documents personnels
-* **{{LINK_ANON_VAULT}}** : L'application principale (GUI & CLI) pour rassembler, filtrer, chronologiser et anonymiser des dossiers sensibles avant de les partager.
-* **{{LINK_TEXT_ANON}}** : Le moteur qui repère et masque automatiquement les noms, coordonnées et informations confidentielles (y compris sur les images et PDF).
-* **{{LINK_DOC_EXT}}** : Une boîte à outils capable de lire presque tous les formats (bureautique, messageries, archives e-mails, OCR local) et de purger leurs métadonnées cachées.
-* **{{LINK_CONTACTS}}** : Pour remettre de l'ordre dans ses carnets d'adresses, fusionner les doublons et harmoniser les numéros de téléphone.
-* **{{LINK_AUDIO}}** : Pour transcrire localement des enregistrements audio ou vidéo (avec distinction des interlocuteurs) et transformer des heures de médias en un texte léger et exploitable.
+```mermaid
+flowchart TD
+    IN[Documents bruts : PDF, Audio, Vidéo, SMS, Mails] --> EXT[DocumentExtractor & AudioTranscriber]
+    CNT[Carnets d'adresses] --> NORM[ContactsNormalizer]
+    EXT --> ANON[TextAnonymizer : caviardage local]
+    NORM --> ANON
+    ANON --> VAULT[AnonVault : dossier chronologique prêt]
+    MEDIA[MediaReader : lecteur local & NAS] -.-> UI[DesktopAppKit : UI accessible]
+    VAULT -.-> UI
+```
 
-### 🎵 Musique, ergonomie & outillage
-* **{{LINK_MEDIA_READER}}** : Lecteur musical disponible sur Windows et Android, capable de lire vos fichiers en local comme sur un NAS, et qui recherche et affiche les paroles des chansons de manière synchronisée.
-* **{{LINK_CARE_BREAK}}** : L'extension navigateur née de mes propres nuits blanches, pour rappeler les pauses visuelles (règle 20-20-20), la posture, les repas et l'heure du coucher.
-* **{{LINK_APP_KIT}}** : Des composants d'interface graphique accessibles (zoom texte, navigation clavier) partagés entre les applications.
-* **{{LINK_AI_CHROME}}**, **{{LINK_EXPORTER}}** & **{{LINK_RUNNER}}** : L'outillage de coulisses qui encadre l'IA au quotidien.
+* **Suite Vie Privée :** {{LINK_ANON_VAULT}} orchestre {{LINK_DOC_EXT}}, {{LINK_AUDIO}}, {{LINK_CONTACTS}} et {{LINK_TEXT_ANON}}.
+* **Applications & UI :** {{LINK_MEDIA_READER}} (Windows & Android) et {{LINK_CARE_BREAK}} (navigateur), appuyés sur {{LINK_APP_KIT}}.
+* **Outillage interne :** {{LINK_AI_CHROME}}, {{LINK_EXPORTER}} et {{LINK_RUNNER}} encadrent le développement et les tests.
 ---
 
 ## 🔍 Mon retour d'expérience sans filtre sur l'IA
@@ -83,6 +85,7 @@ Les modèles actuels prédisent le mot suivant par calcul de probabilités, sans
 
 </details>
 
+
 ### ♻️ 2. La pollution du Web et le plafond de verre (« Model Collapse »)
 Le Web récent est déjà saturé de textes générés par IA, ce qui dégrade la qualité des futurs modèles entraînés en boucle dessus.
 
@@ -106,6 +109,7 @@ Le Web récent est déjà saturé de textes générés par IA, ce qui dégrade l
 
 </details>
 
+
 ### ⛓️ 4. L'exploitation humaine invisible derrière les données et la robotique
 Derrière l'illusion d'une machine autonome se cache une main-d'œuvre précaire dans les pays du Sud, exposée à des traumatismes graves ou filmée pour entraîner son propre remplacement.
 
@@ -118,6 +122,7 @@ Derrière l'illusion d'une machine autonome se cache une main-d'œuvre précaire
 
 </details>
 
+
 ### ⚡ 5. L'impact physique des centres de données (électricité, eau et refroidissement)
 Faire tourner ces calculs statistiques exige une infrastructure énergétique et hydrique colossale.
 
@@ -128,6 +133,7 @@ Faire tourner ces calculs statistiques exige une infrastructure énergétique et
 * **Des stratégies de refroidissement extrêmes :** Environ **34 % des capacités IA** sont implantées dans des zones en stress hydrique élevé ({{LINK_SRC_IEA_PDF}}). Les opérateurs généralisent le {{LINK_SRC_LIQUID}} (rapport IEA 4E EDNA de février 2026), l'{{LINK_SRC_NORDIC}} (Suède, Finlande, Canada) et ont même testé l'immersion sous-marine avec le {{LINK_SRC_NATICK}} de Microsoft en mer du Nord (finalement {{LINK_SRC_NATICK_END}}).
 
 </details>
+
 
 ### 💸 6. La bulle circulaire des processeurs et le mur financier (2027–2028)
 Seuls les vendeurs de matériel dégagent des profits massifs, tandis que les éditeurs de modèles vendent à perte dans un circuit financier fermé qui pousse vers les solutions locales.
@@ -140,6 +146,7 @@ Seuls les vendeurs de matériel dégagent des profits massifs, tandis que les é
 * **Le mur de 2027–2028 et le retour au local :** Avec une facture de calcul d'OpenAI estimée à **90 milliards de dollars en 2027** ({{LINK_SRC_OPENAI_90B}}) et l'endettement des *néoclouds* ({{LINK_SRC_NEOCLOUDS_DEBT}}), les tarifs montent déjà (paliers à 500 $/mois et visés jusqu'à 20 000 $/mois selon {{LINK_SRC_TECHCRUNCH_20K}}) tandis que les anciens modèles sont retirés aux particuliers ({{LINK_SRC_GEMINI_DEPRECATIONS}}). L'avenir appartient aux modèles ouverts locaux (*open-weight*), qui rattrapent les géants avec seulement 4 mois de décalage grâce à la distillation, l'architecture *Mixture of Experts* et la quantification 4 bits ({{LINK_SRC_EPOCH_OPEN}}).
 
 </details>
+
 
 ---
 
