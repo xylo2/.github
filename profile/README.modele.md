@@ -135,7 +135,19 @@ Faire tourner ces calculs statistiques exige une infrastructure énergétique et
 </details>
 
 
-### 💸 6. La bulle circulaire des processeurs et le mur financier (2027–2028)
+### 🇫🇷 6. L'enjeu national en France et ses effets dans la vraie vie
+Érigée en priorité stratégique nationale, la course à l'IA a des conséquences très concrètes sur le réseau électrique, les services publics et le quotidien des citoyens.
+
+<details>
+<summary>Des 109 milliards promis aux réalités du terrain en France</summary>
+
+* **Une priorité politique à coups de milliards :** Lors du Sommet pour l'action sur l'IA de Paris en **février 2025**, l'exécutif a annoncé **109 milliards d'euros** d'investissements privés et publics pour faire de la France un pôle majeur du secteur ({{LINK_SRC_FR_SOMMET}}).
+* **Pression sur le réseau électrique et les territoires :** Selon les projections du gestionnaire de réseau {{LINK_SRC_FR_RTE}}, l'essor des méga-centres de données pourrait faire tripler voire quadrupler la consommation électrique du secteur d'ici **2030–2035**, créant des tensions locales sur le raccordement électrique, les terres artificialisées et l'eau.
+* **Services publics, algorithmes et fractures numériques :** Si l'État déploie son modèle souverain {{LINK_SRC_FR_ALBERT}} pour assister les agents (notamment dans les maisons France Services), le recours croissant au scoring automatisé dans les organismes sociaux (comme la CAF, alerté par {{LINK_SRC_FR_DEFENSEUR}}) expose les usagers les plus fragiles à des suspensions de droits injustifiées et difficiles à contester, tandis qu'à l'école et au travail l'outil accentue la fatigue cognitive déjà documentée ({{LINK_SRC_LESECHOS}}).
+
+</details>
+
+### 💸 7. La bulle circulaire des processeurs et le mur financier (2027–2028)
 Seuls les vendeurs de matériel dégagent des profits massifs, tandis que les éditeurs de modèles vendent à perte dans un circuit financier fermé qui pousse vers les solutions locales.
 
 <details>

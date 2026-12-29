@@ -242,7 +242,23 @@ EXT_SOURCES_ECON = {
     "LINK_SRC_ANTHROPIC_SKILLS": (
         "Anthropic en janvier 2026", 
         ("www.anthropic", "com", "research/AI-assistance-coding-skills")
-    )
+    ),
+    "LINK_SRC_FR_SOMMET": (
+        "dossier officiel du Ministère de l'Économie",
+        ("www.economie", "gouv", "fr/sommet-pour-laction-sur-lia"),
+    ),
+    "LINK_SRC_FR_RTE": (
+        "RTE (Bilan prévisionnel)",
+        ("www.rte-france", "com", "analyses-tendances-et-prospectives/le-bilan-previsionnel"),
+    ),
+    "LINK_SRC_FR_ALBERT": (
+        "Albert (DINUM)",
+        ("www.numerique", "gouv", "fr/espace-presse/albert-ia-souveraine-services-publics/"),
+    ),
+    "LINK_SRC_FR_DEFENSEUR": (
+        "le Défenseur des droits",
+        ("www.defenseurdesdroits", "fr", "algorithmes-et-acces-aux-droits-prevenir-les-discriminations-352"),
+    ),
 }
 
 def build_replacements() -> dict[str, str]:
