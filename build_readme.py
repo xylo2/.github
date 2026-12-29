@@ -259,6 +259,30 @@ EXT_SOURCES_ECON = {
         "le Défenseur des droits",
         ("www.defenseurdesdroits", "fr", "algorithmes-et-acces-aux-droits-prevenir-les-discriminations-352"),
     ),
+    "LINK_SRC_AI_ACT": (
+        "Règlement européen sur l'IA (AI Act — Règlement UE 2024/1689)",
+        ("eur-lex.europa", "eu", "eli/reg/2024/1689/oj"),
+    ),
+    "LINK_SRC_LQDN": (
+        "La Quadrature du Net",
+        ("www.laquadrature", "net", "ia/"),
+    ),
+    "LINK_SRC_AN": (
+        "Assemblée nationale (Dossiers législatifs IA)",
+        ("www.assemblee-nationale", "fr", "dyn/17/dossiers"),
+    ),
+    "LINK_SRC_SENAT": (
+        "Sénat (Travaux parlementaires sur l'IA)",
+        ("www.senat", "fr", "travaux-parlementaires/"),
+    ),
+    "LINK_SRC_UGICT": (
+        "UGICT-CGT (Guide de négociation IA)",
+        ("ugictcgt", "fr", "guides/"),
+    ),
+    "LINK_SRC_CFDT": (
+        "CFDT (Encadrement et dialogue social autour de l'IA)",
+        ("www.cfdt", "fr", "sinformer/travail-et-sante/intelligence-artificielle"),
+    ),
 }
 
 def build_replacements() -> dict[str, str]:

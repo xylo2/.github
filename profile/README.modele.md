@@ -67,6 +67,8 @@ Utiliser l'IA au quotidien, en consignant systématiquement chaque session dans 
 
 **Le piège de la dette de compréhension :** Déléguer trop de code à l'IA empêche de construire son propre modèle mental du projet. Une étude contrôlée publiée par {{LINK_SRC_ANTHROPIC_SKILLS}} montre ainsi que les développeurs assistés par IA perdent **17 %** en capacité de compréhension et de débogage par rapport à ceux qui codent seuls. Le jour où l'IA bloque sur un bug complexe, on se retrouve soit prisonnier de l'outil, soit obligé de faire un lourd travail de rétro-ingénierie (*reverse engineering*) sur un code qu'on n'a pas écrit.
 
+**La boucle sans fin du « juste un dernier prompt » :** Avec l'IA, un projet ne semble jamais terminé. Parce que demander une modification ne coûte qu'une phrase, on cède facilement à l'inflation des fonctionnalités (*feature creep*), tandis que chaque correctif généré risque de casser autre chose ailleurs. Ce mécanisme de récompense aléatoire (proche d'une machine à sous, où l'on relance sans cesse en espérant que le prochain essai stabilise enfin l'ensemble) entretient une fuite en avant permanente : sans poser soi-même un cadre strict et un point d'arrêt, l'outil pousse toujours à une étape suivante au lieu de permettre de livrer un logiciel fini.
+
 ---
 
 ## 📊 Dossier sourcé : ce que disent vraiment les faits
@@ -156,6 +158,19 @@ Seuls les vendeurs de matériel dégagent des profits massifs, tandis que les é
 * **Un financement circulaire à plus de 1 000 milliards :** **Nvidia**, **Microsoft**, **Google** et **Amazon** investissent des dizaines de milliards dans des start-up qui réinjectent aussitôt cet argent en achats de GPU et de cloud chez ces mêmes investisseurs ({{LINK_SRC_GOLDMAN}} ; {{LINK_SRC_GARTNER}}).
 * **Des abonnements vendus 10 à 70 fois à perte :** Alors que Nvidia et TSMC engrangent des profits records, OpenAI et Anthropic subventionnent massivement les forfaits intensifs à 200 $/mois ({{LINK_SRC_SUBSIDY_36KR}} ; {{LINK_SRC_MORNINGSTAR_S1}}), et environ **5 600 start-up d'IA** ont déjà fermé entre 2025 et 2026 ({{LINK_SRC_AI_GRAVEYARD}} ; {{LINK_SRC_FRONTIER_LABS}}).
 * **Le mur de 2027–2028 et le retour au local :** Avec une facture de calcul d'OpenAI estimée à **90 milliards de dollars en 2027** ({{LINK_SRC_OPENAI_90B}}) et l'endettement des *néoclouds* ({{LINK_SRC_NEOCLOUDS_DEBT}}), les tarifs montent déjà (paliers à 500 $/mois et visés jusqu'à 20 000 $/mois selon {{LINK_SRC_TECHCRUNCH_20K}}) tandis que les anciens modèles sont retirés aux particuliers ({{LINK_SRC_GEMINI_DEPRECATIONS}}). L'avenir appartient aux modèles ouverts locaux (*open-weight*), qui rattrapent les géants avec seulement 4 mois de décalage grâce à la distillation, l'architecture *Mixture of Experts* et la quantification 4 bits ({{LINK_SRC_EPOCH_OPEN}}).
+
+</details>
+
+
+### ⚖️ 8. Réguler : ce que fait déjà la loi, ce qu'il manque et les leviers syndicaux
+Si un premier cadre européen existe depuis 2024–2026, il laisse de larges angles morts écologiques et sociaux que des propositions de lois et des accords d'entreprise cherchent à combler.
+
+<details>
+<summary>De l'AI Act européen aux propositions de lois et accords syndicaux</summary>
+
+* **Ce que fait déjà l'AI Act européen (2024–2026) :** Entré en vigueur en **août 2024** et pleinement applicable depuis **août 2026**, le {{LINK_SRC_AI_ACT}} interdit la notation sociale et la surveillance biométrique de masse, encadre les systèmes dits « à haut risque » (recrutement, accès aux prestations sociales, santé, justice) et impose le marquage des contenus générés par IA.
+* **Les angles morts dénoncés et les lois réclamées :** Plusieurs propositions parlementaires et associations comme {{LINK_SRC_LQDN}} soulignent que le texte européen n'impose aucun plafond énergétique ou hydrique et ne protège pas suffisamment les travailleurs ni les créateurs. En France, des textes déposés à l'{{LINK_SRC_AN}} et au {{LINK_SRC_SENAT}} réclament notamment un moratoire et un zonage strict sur les méga-datacenters dans les zones en tension hydrique ou électrique, la récupération obligatoire de la chaleur fatale, un consentement préalable (*opt-in*) rémunéré pour le droit d'auteur, l'extension du devoir de vigilance aux sous-traitants des données à l'étranger et l'interdiction des suspensions automatiques de droits sociaux sans décision humaine.
+* **En attendant la loi, les leviers syndicaux en entreprise :** Dès aujourd'hui, des organisations comme l'{{LINK_SRC_UGICT}} et la {{LINK_SRC_CFDT}} publient des guides de négociation collective pour encadrer l'IA par accords d'entreprise : obligation d'information-consultation préalable du CSE avant tout déploiement, étude d'impact indépendante sur la charge mentale (« burn-out IA »), interdiction de la surveillance individuelle par algorithme, maintien des effectifs (partage des gains de productivité via la réduction du temps de travail ou la formation) et droit explicite de travailler sans assistance IA.
 
 </details>
 
