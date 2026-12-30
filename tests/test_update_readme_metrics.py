@@ -24,12 +24,14 @@ from tools.update_readme_metrics import (
 
 REPO_ROOT: str = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
+
 def _make_zip(filename: str, content: str) -> bytes:
     """Construit une archive ZIP en mémoire contenant un fichier unique."""
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as zf:
         zf.writestr(filename, content)
     return buf.getvalue()
+
 
 class TestUpdateReadmeMetrics(unittest.TestCase):
     """Vérifie le formatage des métriques et la mise à jour du tableau README."""
@@ -52,6 +54,7 @@ class TestUpdateReadmeMetrics(unittest.TestCase):
         )
         self.assertTrue(res.startswith("`2026-12-07` — [feat \\| "))
         self.assertIn(f"...]({expected_url})", res)
+
     def test_read_coverage_from_zip_variants(self) -> None:
         """Extrait le pourcentage avec ou sans symbole % et gère un ZIP vide."""
         self.assertEqual(
@@ -67,7 +70,10 @@ class TestUpdateReadmeMetrics(unittest.TestCase):
         api_payload = json.dumps(
             {
                 "artifacts": [
-                    {"expired": True, "archive_download_url": "https://example.invalid"},
+                    {
+                        "expired": True,
+                        "archive_download_url": "https://example.invalid",
+                    },
                     {
                         "expired": False,
                         "archive_download_url": "https://example.invalid",
@@ -120,6 +126,7 @@ class TestUpdateReadmeMetrics(unittest.TestCase):
             self.assertIn("badge.svg", final_txt)
             self.assertIn("`2026-12-07` — [fix]", final_txt)
             self.assertIn("Couverture `95.0%`<br>[![CI]", final_txt)
+
     def test_cleanup_temp_files_raises_clear_error_when_tests_runner_missing(
         self,
     ) -> None:
@@ -166,6 +173,7 @@ class TestUpdateReadmeMetrics(unittest.TestCase):
             )
         self.assertEqual(proc.returncode, 0, msg=proc.stderr)
         self.assertIn("[OK] README.md mis à jour : False", proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()

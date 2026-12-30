@@ -20,13 +20,16 @@ from tools.fix_docs_and_urls import REPOS  # noqa: E402
 
 OWNER: str = "xylo2"
 
+
 def _api_root() -> str:
     """Construit la racine de l'API REST GitHub."""
     return "https://" + "api.github." + "com"
 
+
 def _gh_root() -> str:
     """Construit la racine web GitHub."""
     return "https://" + "github." + "com"
+
 
 class _NoAuthRedirectHandler(urllib.request.HTTPRedirectHandler):
     """Supprime l'en-tête Authorization lors d'une redirection externe."""
@@ -36,6 +39,7 @@ class _NoAuthRedirectHandler(urllib.request.HTTPRedirectHandler):
         if new_req is not None and not newurl.startswith(_api_root()):
             new_req.remove_header("Authorization")
         return new_req
+
 
 def _github_get(url: str, token: str) -> bytes:
     """Effectue une requête GET authentifiée sur GitHub."""
@@ -50,6 +54,8 @@ def _github_get(url: str, token: str) -> bytes:
     opener = urllib.request.build_opener(_NoAuthRedirectHandler)
     with opener.open(req, timeout=20) as resp:
         return resp.read()
+
+
 def _format_commit_entry(top: Dict[str, Any], repo: str) -> str:
     """Formate la cellule Markdown du dernier commit à partir de la réponse API."""
     sha: str = str(top.get("sha", ""))[:7]
@@ -64,6 +70,7 @@ def _format_commit_entry(top: Dict[str, Any], repo: str) -> str:
     commit_url: str = f"{_gh_root()}/{OWNER}/{repo}/commit/{sha}"
     return f"`{raw_date}` — [{safe_msg}]({commit_url})"
 
+
 def _fetch_last_commit(repo: str, token: str) -> str:
     """Récupère la cellule Markdown du dernier commit d'un dépôt."""
     url: str = f"{_api_root()}/repos/{OWNER}/{repo}/commits?per_page=1"
@@ -75,6 +82,7 @@ def _fetch_last_commit(repo: str, token: str) -> str:
         print(f"[WARN] {repo} commit : {exc}", flush=True)
     return "—"
 
+
 def _read_coverage_from_zip(zip_bytes: bytes) -> str:
     """Extrait le pourcentage depuis coverage.txt dans une archive ZIP d'artefact."""
     with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
@@ -84,6 +92,7 @@ def _read_coverage_from_zip(zip_bytes: bytes) -> str:
                 if pct:
                     return f"`{pct}`" if "%" in pct else f"`{pct} %`"
     return "—"
+
 
 def _fetch_coverage(repo: str, token: str) -> str:
     """Télécharge le dernier artefact coverage-pct non expiré d'un dépôt."""
@@ -107,6 +116,8 @@ def _fetch_coverage(repo: str, token: str) -> str:
     except (urllib.error.URLError, zipfile.BadZipFile, KeyError, ValueError) as exc:
         print(f"[WARN] {repo} coverage : {exc}", flush=True)
     return "—"
+
+
 def _format_ci_cell(existing_cell: str, cov_md: str) -> str:
     """Compose la 3e cellule (Couverture + badge CI existant éventuel)."""
     badge: str = ""
@@ -117,6 +128,7 @@ def _format_ci_cell(existing_cell: str, cov_md: str) -> str:
     if badge:
         return f"Couverture {cov_md}<br>{badge}"
     return f"Couverture {cov_md}"
+
 
 def update_readme(base_dir: str, token: str) -> bool:
     """Met à jour les colonnes Dernier commit et Intégration continue dans README.md."""
@@ -148,6 +160,7 @@ def update_readme(base_dir: str, token: str) -> bool:
         return True
     return False
 
+
 def main(argv: Optional[List[str]] = None) -> int:
     """Point d'entrée CLI pour la mise à jour des métriques README."""
     parser = argparse.ArgumentParser()
@@ -156,6 +169,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     changed: bool = update_readme(args.base_dir, os.environ.get("GH_TOKEN", ""))
     print(f"[OK] README.md mis à jour : {changed}", flush=True)
     return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())

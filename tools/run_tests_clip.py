@@ -24,7 +24,9 @@ def _auto_fix_urls() -> None:
 
 
 def _has_invalid_readme_content(readme_txt: str) -> bool:
-    """Vérifie l'absence d'URLs tronquées, d'échappements et la présence des 9 dépôts."""
+    """
+    Vérifie l'absence d'URLs tronquées, d'échappements et la présence des 9 dépôts.
+    """
     from tools.fix_docs_and_urls import REPOS
 
     gh_root: str = "https://" + "github." + "com"
@@ -81,7 +83,10 @@ def main(argv: Optional[List[str]] = None) -> int:
     with open(os.path.join(ROOT_DIR, "README.md"), "r", encoding="utf-8") as f_r:
         readme_txt: str = f_r.read()
     if _has_invalid_readme_content(readme_txt):
-        print("[ERREUR] README.md contient des URLs invalides ou dépôts manquants.", flush=True)
+        print(
+            "[ERREUR] README.md contient des URLs invalides ou dépôts manquants.",
+            flush=True,
+        )
         return 1
 
     if not _run_unit_tests():

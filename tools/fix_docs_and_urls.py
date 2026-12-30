@@ -19,6 +19,7 @@ REPOS: Tuple[str, ...] = (
     "AIChromeExtension",
 )
 
+
 def _set_ci_badge_in_line(line: str, repo: str, repo_url: str, badge_md: str) -> str:
     """Renseigne le badge CI en 3e colonne sans écraser la couverture."""
     marker: str = f"**[{repo}]({repo_url})**"
@@ -30,6 +31,7 @@ def _set_ci_badge_in_line(line: str, repo: str, repo_url: str, badge_md: str) ->
     cov_part: str = cells[2].split("<br>")[0].strip() or "Couverture —"
     cells[2] = f"{cov_part}<br>{badge_md}"
     return "| " + " | ".join(cells) + " |"
+
 
 def fix_readme_urls(base_dir: str) -> List[str]:
     """Restaure les URLs complètes des 9 dépôts et ajoute les badges CI."""
@@ -58,6 +60,7 @@ def fix_readme_urls(base_dir: str) -> List[str]:
             f_out.write(final_txt)
         return ["README.md"]
     return []
+
 
 def cleanup_temp_files(base_dir: str) -> List[str]:
     """Nettoie les résidus temporaires à la racine via TestsRunner."""

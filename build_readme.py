@@ -90,7 +90,8 @@ EXT_SOURCES_MORE = {
             "www.focusrh",
             "com",
             "strategie-rh/organisation-et-conseil/barometre-phygital-"
-            "workplace-2026-l-ia-s-impose-les-entreprises-s-organisent-encore-36299.html",
+            "workplace-2026-l-ia-s-impose-les-entreprises-s-organisent-encore-36299.htm"
+            "l",
         ),
     ),
     "LINK_SRC_OPINIONWAY": (
@@ -147,7 +148,8 @@ EXT_SOURCES_MORE = {
         (
             "www.iea",
             "org",
-            "files/cd360a30-aaef-43cd-84e6-a125c3a0bc67/PoweringArtificialIntelligence.pdf",
+            "files/cd360a30-aaef-43cd-84e6-a125c3a0bc67/PoweringArtificialIntelligence."
+            "pdf",
         ),
     ),
     "LINK_SRC_LIQUID": (
@@ -186,7 +188,8 @@ EXT_SOURCES_ECON = {
         (
             "www.goldmansachs",
             "com",
-            "insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-2026",
+            "insights/articles/global-investment-is-forecast-to-exceed-1-trillion-in-20"
+            "26",
         ),
     ),
     "LINK_SRC_GARTNER": (
@@ -199,7 +202,11 @@ EXT_SOURCES_ECON = {
     ),
     "LINK_SRC_MORNINGSTAR_S1": (
         "dossier S-1 analysé par Morningstar",
-        ("www.morningstar", "com", "stocks/where-anthropics-revenue-goes-why-it-matters"),
+        (
+            "www.morningstar",
+            "com",
+            "stocks/where-anthropics-revenue-goes-why-it-matters",
+        ),
     ),
     "LINK_SRC_AI_GRAVEYARD": (
         "TechCrunch AI Graveyard",
@@ -212,7 +219,11 @@ EXT_SOURCES_ECON = {
     ),
     "LINK_SRC_FRONTIER_LABS": (
         "Frontier Lab Tracker",
-        ("presenc", "ai", "research/frontier-lab-tracker-thinking-machines-ssi-xai-2026"),
+        (
+            "presenc",
+            "ai",
+            "research/frontier-lab-tracker-thinking-machines-ssi-xai-2026",
+        ),
     ),
     "LINK_SRC_OPENAI_90B": (
         "The Next Web / The Information",
@@ -220,7 +231,11 @@ EXT_SOURCES_ECON = {
     ),
     "LINK_SRC_NEOCLOUDS_DEBT": (
         "Inside Deep Tech",
-        ("www.insidedeeptech", "com", "coreweave-ai-neocloud-gpu-fleet-debt-full-guide/"),
+        (
+            "www.insidedeeptech",
+            "com",
+            "coreweave-ai-neocloud-gpu-fleet-debt-full-guide/",
+        ),
     ),
     "LINK_SRC_TECHCRUNCH_20K": (
         "TechCrunch",
@@ -240,14 +255,15 @@ EXT_SOURCES_ECON = {
         ("epoch", "ai", "data-insights/laptop-open-models-eci-gap"),
     ),
     "LINK_SRC_ANTHROPIC_SKILLS": (
-        "Anthropic en janvier 2026", 
-        ("www.anthropic", "com", "research/AI-assistance-coding-skills")
+        "Anthropic en janvier 2026",
+        ("www.anthropic", "com", "research/AI-assistance-coding-skills"),
     ),
     "LINK_SRC_AI_ACT": (
         "Règlement européen sur l'IA (AI Act — Règlement UE 2024/1689)",
         ("eur-lex.europa", "eu", "eli/reg/2024/1689/oj"),
     ),
 }
+
 
 def build_replacements() -> dict[str, str]:
     """Assemble le dictionnaire complet balise -> lien Markdown."""
@@ -260,6 +276,7 @@ def build_replacements() -> dict[str, str]:
         url = "https://" + host + "." + tld + "/" + path
         links["{{" + key + "}}"] = "[" + label + "](" + url + ")"
     return links
+
 
 def main() -> None:
     """Génère profile/README.md et vérifie qu'aucune balise ne subsiste."""
@@ -274,6 +291,7 @@ def main() -> None:
         raise ValueError(f"Balises non remplacées : {', '.join(leftover)}")
     output_path.write_text(content, encoding="utf-8")
     print(f"[OK] {output_path} généré et vérifié depuis {template_path}")
+
 
 if __name__ == "__main__":
     main()

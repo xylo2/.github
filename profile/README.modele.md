@@ -56,12 +56,12 @@ Utiliser l'IA au quotidien, en consignant systématiquement chaque session dans 
 | Synthétiser un dossier médical préalablement anonymisé | Assainir une architecture bancale (elle empile des rustines à la place) |
 | Localiser la piste probable d'un bug isolé | Écrire des tests pertinents sans surveillance constante |
 
-* **Le bilan chiffré de la friction :** Sur **54 sessions** (~32 heures cumulées sur 9 jours), **environ 10 heures (près d'un tiers du temps)** ont été perdues en pure perte à réparer des régressions introduites par l'IA, corriger des formats tronqués ou annuler des fausses pistes architecturales (jusqu'à **104 fichiers rollbackés d'un coup**).
+* **Le bilan chiffré de la friction :** Sur **88 sessions** (~49 heures cumulées sur 21 jours), **environ 16 heures (un tiers du temps, soit plus de 300 tours perdus)** ont été dépensées à réparer des régressions introduites par l'IA, corriger des formats tronqués ou annuler des fausses pistes architecturales (jusqu'à **104 fichiers rollbackés d'un coup**).
 * **Le piège des agents autonomes :** J'ai tenté l'expérience en ligne de commande (Gemini CLI indisponible ou surchargé, puis l'agent Antigravity / 'agy', d'une lenteur pénible). Lui confier plusieurs gros lots en lui faisant confiance sous prétexte que ses tests passaient a été une grossière erreur : il a cassé toute l'extension. Il a fallu comparer le dépôt avec l'état d'avant son passage pour sortir la tête de l'eau.
 * **Des tests sous surveillance constante :** Sans tests *end-to-end* dans un vrai navigateur, l'IA tournait en rond sur les bugs d'extension. Même avec des E2E, elle commence par écrire des tests minimalistes et il faut sans cesse lui demander de vérifier leur pertinence (quitte à l'entendre avouer qu'elle a écrit des tests inutiles).
 
 ### Ma méthode actuelle pour limiter la casse
-1. **Des fichiers courts et lisibles :** Aucun fichier ne dépasse **250 lignes** et aucune fonction **35 lignes**, avec extraction systématique en dépôts frères.
+1. **Des fichiers courts et lisibles :** Aucun fichier ne dépasse **250 lignes** et aucune fonction **35 lignes**, avec extraction systématique en dépôts frères et formatage automatique (ruff/black).
 2. **Des preuves mécaniques :** Tests isolés sur Windows et Linux (>= 85 % de couverture), audit statique AST et scénarios E2E sous Chromium réel.
 3. **Un objectif clair : m'en passer :** Dès que ces briques seront solides, je reprendrai entièrement la main sur le code pour le relire, le comprendre et le faire évoluer seule.
 
@@ -174,6 +174,22 @@ Si un premier cadre européen existe depuis 2024–2026, il laisse de larges ang
 
 </details>
 
+
+---
+
+
+### 🏛️ 9. Syndicats, droit du travail et positions politiques (horizon 2027)
+Le déploiement de l'IA pose immédiatement la question des droits des salariés,
+de la surveillance algorithmique et des choix de société.
+
+<details>
+<summary>Droits au travail, leviers syndicaux et clivages 2027</summary>
+
+* **Loi vs négociation :** En France, l'employeur doit consulter le CSE avant tout déploiement (art. L. 2312-8) et la surveillance secrète est interdite. Le maintien des effectifs ou le droit de travailler sans IA relèvent d'accords collectifs (voir l'[analyse syndicale](../analyse_syndicale_ia_travail.md) et l'état des lieux [travailleurs et surveillance en France](../travailleurs-donnees-surveillance-france-v2.md)).
+* **Outils syndicaux :** L'Ugict-CGT, la CFDT Cadres, Solidaires et la plateforme intersyndicale Dial-IA publient des guides pratiques pour outiller les élus.
+* **Clivage 2027 :** La gauche et les écologistes prônent un encadrement strict, la réduction du temps de travail et des guichets humains ; le centre et la droite privilégient la formation massive, l'allègement de l'AI Act et l'automatisation administrative (voir le [comparatif 2027](../comparatif-syndicats-partis-ia-2027.md) et les [positions par parti](../positions_partis_politiques_ia_travail.md)).
+
+</details>
 
 ---
 
